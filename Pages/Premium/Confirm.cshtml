@@ -1,0 +1,50 @@
+@page
+@model JobGenZZ.Pages.Premium.ConfirmModel
+@{
+    ViewData["Title"] = "Xác nhận đơn hàng";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="card-title text-center mb-4 fw-bold">Thông tin đơn hàng</h3>
+                    
+                    <div class="d-flex justify-content-between mb-3 border-bottom pb-3">
+                        <span class="text-muted">Gói đã chọn:</span>
+                        <span class="fw-bold fs-5 text-primary">@Model.PackageName</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Giá:</span>
+                        <span class="fw-bold">@Model.Price</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Khuyến mãi:</span>
+                        <span class="fw-bold text-success">0 VNĐ</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-4 border-top pt-3">
+                        <span class="fw-bold fs-5">Tổng thanh toán:</span>
+                        <span class="fw-bold fs-4 text-danger">@Model.Price</span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="discountCode" class="form-label text-muted">Nhập mã giảm giá (nếu có)</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="discountCode" placeholder="Mã giảm giá">
+                            <button class="btn btn-outline-secondary" type="button">Áp dụng</button>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a asp-page="/Premium/Payment" asp-route-package="@Model.PackageName" asp-route-price="@Model.Price" class="btn btn-gradient text-white fw-bold py-2">Tiến hành Thanh toán</a>
+                        <a asp-page="/Premium/Index" class="btn btn-light">Quay lại</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

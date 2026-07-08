@@ -1,0 +1,136 @@
+@page
+@model JobGenZZ.Pages.Student.ProfileModel
+@{
+    ViewData["Title"] = "Hồ Sơ Cá Nhân - Sinh Viên";
+}
+
+<div class="container mt-4">
+    <!-- Feedback Alerts -->
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 rounded-3 p-3 mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i> @Model.SuccessMessage
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 rounded-3 p-3 mb-4">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+        </div>
+    }
+
+    <!-- Profile Header Banner -->
+    <div class="profile-header">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+            <div class="profile-avatar-container">
+                <img src="@(string.IsNullOrEmpty(Model.AvatarPath) ? "/images/default-avatar.png" : Model.AvatarPath)" 
+                     onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=@User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value'" 
+                     class="profile-avatar" alt="Avatar" />
+            </div>
+            <div class="text-center text-md-start">
+                <h2 class="fw-bold mb-1">@Model.FullName</h2>
+                <p class="text-secondary mb-2"><i class="bi bi-mortarboard me-1"></i> @(string.IsNullOrEmpty(Model.University) ? "Chưa cập nhật trường đại học" : Model.University)</p>
+                <span class="badge bg-secondary bg-opacity-20 text-purple border border-purple border-opacity-20">Sinh Viên</span>
+                @if (Model.PremiumPackageId > 0)
+                {
+                    <span class="badge bg-warning text-dark ms-2"><i class="bi bi-gem"></i> Premium</span>
+                }
+                @if (Model.PremiumPackageId >= 2)
+                {
+                    <span class="badge bg-info text-white ms-2"><i class="bi bi-eye"></i> @Model.ProfileViews lượt xem hồ sơ</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Edit Profile Column -->
+        <div class="col-lg-8 mb-4">
+            <div class="card-custom">
+                <h4 class="fw-bold mb-4 border-bottom border-secondary pb-2"><i class="bi bi-person-fill text-purple me-2"></i> Thông Tin Cá Nhân</h4>
+                
+                <form method="post" asp-page-handler="Update" enctype="multipart/form-data">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="FullName" class="form-label text-secondary">Họ và Tên</label>
+                            <input asp-for="FullName" class="form-control form-control-custom" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label text-secondary">Số điện thoại</label>
+                            <input asp-for="Phone" class="form-control form-control-custom" />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="University" class="form-label text-secondary">Trường Đại học</label>
+                            <input asp-for="University" class="form-control form-control-custom" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Major" class="form-label text-secondary">Chuyên ngành</label>
+                            <input asp-for="Major" class="form-control form-control-custom" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Skills" class="form-label text-secondary">Kỹ năng (Phân tách bằng dấu phẩy)</label>
+                        <input asp-for="Skills" class="form-control form-control-custom" placeholder="HTML, CSS, Javascript, C#" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Experience" class="form-label text-secondary">Kinh nghiệm làm việc</label>
+                        <textarea asp-for="Experience" class="form-control form-control-custom" rows="4" placeholder="Mô tả các dự án hoặc công việc trước đây của bạn..."></textarea>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary">Ảnh Đại Diện</label>
+                            <input type="file" name="avatarFile" class="form-control form-control-custom" accept="image/*" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary">Tập tin CV (.pdf)</label>
+                            <input type="file" name="cvFile" class="form-control form-control-custom" accept=".pdf" />
+                            @if (!string.IsNullOrEmpty(Model.CvPath))
+                            {
+                                <div class="mt-2">
+                                    <a href="@Model.CvPath" target="_blank" class="text-info text-decoration-none small"><i class="bi bi-file-earmark-pdf"></i> Xem CV Hiện Tại</a>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <label class="form-label text-secondary">Tập tin Portfolio (.pdf, .jpg, .png)</label>
+                            <input type="file" name="portfolioFile" class="form-control form-control-custom" accept=".pdf,.jpg,.jpeg,.png" />
+                            @if (!string.IsNullOrEmpty(Model.PortfolioPath))
+                            {
+                                <div class="mt-2">
+                                    <a href="@Model.PortfolioPath" target="_blank" class="text-info text-decoration-none small"><i class="bi bi-briefcase"></i> Xem Portfolio Hiện Tại</a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient px-4"><i class="bi bi-save me-1"></i> Lưu Thay Đổi</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Security & Settings Column -->
+        <div class="col-lg-4">
+            <div class="card-custom mb-4">
+                <h4 class="fw-bold mb-4 border-bottom border-secondary pb-2"><i class="bi bi-key-fill text-info me-2"></i> Đổi Mật Khẩu</h4>
+                
+                <form method="post" asp-page-handler="ChangePassword">
+                    <div class="mb-3">
+                        <label asp-for="CurrentPassword" class="form-label text-secondary">Mật khẩu hiện tại</label>
+                        <input asp-for="CurrentPassword" type="password" class="form-control form-control-custom" required />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NewPassword" class="form-label text-secondary">Mật khẩu mới</label>
+                        <input asp-for="NewPassword" type="password" class="form-control form-control-custom" required minlength="6" />
+                    </div>
+                    <button type="submit" class="btn btn-outline-custom w-100"><i class="bi bi-shield-lock me-1"></i> Đổi Mật Khẩu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

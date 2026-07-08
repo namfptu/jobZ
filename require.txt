@@ -1,0 +1,149 @@
+Thiết kế giao diện giúp người dùng mua gói Premium nhanh chóng, chỉ mất từ 1–2 phút để hoàn tất thanh toán.
+
+Giao diện 1 – Chọn gói dịch vụ
+
+Hiển thị tiêu đề:
+
+Nâng cấp tài khoản JobZ Premium
+
+Phía dưới hiển thị 3 thẻ (Card) với thiết kế hiện đại:
+
+Gói 1
+
+Premium 1 tháng
+
+Giá:
+
+98.000 VNĐ
+
+Quyền lợi:
+
+Được ưu tiên hiển thị hồ sơ trước nhà tuyển dụng.
+Ứng tuyển không giới hạn.
+Mở khóa tất cả tin tuyển dụng Premium.
+Nhận thông báo việc làm sớm nhất.
+Hỗ trợ khách hàng 24/7.
+
+Nút:
+
+Chọn gói
+
+Gói 2 (Đề xuất)
+
+Gắn huy hiệu:
+
+⭐ Được lựa chọn nhiều nhất
+
+Premium 3 tháng
+
+Giá:
+
+199.000 VNĐ
+
+Hiển thị thêm:
+
+Tiết kiệm gần 33% so với mua từng tháng
+
+Quyền lợi:
+
+Toàn bộ quyền lợi của gói 1 tháng.
+Hồ sơ được ưu tiên cao hơn trong kết quả tìm kiếm.
+Huy hiệu Premium trên hồ sơ.
+Nhận báo cáo thống kê lượt xem hồ sơ.
+Được ưu tiên tham gia các sự kiện tuyển dụng.
+
+Nút:
+
+Chọn gói
+
+Card này nổi bật với viền màu xanh hoặc vàng để thu hút người dùng. @Nguyễn Hoàng Nam
+Giao diện 2 – Xác nhận đơn hàng
+
+Hiển thị:
+
+Thông tin đơn hàng
+
+Gói đã chọn:
+
+Premium 3 tháng
+
+Giá:
+
+199.000 VNĐ
+
+Khuyến mãi:
+
+0 VNĐ
+
+Tổng thanh toán:
+
+199.000 VNĐ
+
+Bên dưới có ô:
+
+Nhập mã giảm giá
+
+Nút:
+
+Áp dụng
+
+Giao diện 3 – Phương thức thanh toán
+
+Chỉ sử dụng thanh toán bằng mã QR.
+
+Hiển thị một mã QR lớn ở giữa màn hình.
+
+Bên dưới QR hiển thị:
+
+Ngân hàng nhận
+
+Vietcombank
+
+Tên tài khoản
+
+JOBZ COMPANY
+
+Số tài khoản
+
+0123456789
+
+Nội dung chuyển khoản
+
+JOBZ + Mã người dùng
+
+Có nút:
+
+Tải mã QR
+
+và
+
+Tôi đã thanh toán
+
+Hiển thị lưu ý:
+
+"Vui lòng quét mã QR bằng ứng dụng ngân hàng để thanh toán. Hệ thống sẽ tự động xác nhận giao dịch sau khi nhận được tiền."
+
+Giao diện 4 – Thanh toán thành công
+
+Hiển thị biểu tượng dấu tích màu xanh.
+
+Tiêu đề:
+
+Thanh toán thành công
+
+Nội dung:
+
+"Cảm ơn bạn đã nâng cấp JobZ Premium."
+
+Hiển thị:
+
+Mã giao dịch
+Thời gian thanh toán
+Gói đã mua
+Ngày bắt đầu
+Ngày hết hạn
+
+Có hai nút:
+
+Về trang chủ
+Xem hóa đơn

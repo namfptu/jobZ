@@ -1,0 +1,142 @@
+@page
+@model JobGenZZ.Pages.Recruiter.ProfileModel
+@{
+    ViewData["Title"] = "Hồ Sơ Doanh Nghiệp - Nhà Tuyển Dụng";
+}
+
+<div class="container mt-4">
+    <!-- Feedback Alerts -->
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 rounded-3 p-3 mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i> @Model.SuccessMessage
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 rounded-3 p-3 mb-4">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+        </div>
+    }
+
+    <!-- Profile Header Banner -->
+    <div class="profile-header">
+        <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+            <div class="profile-avatar-container">
+                <img src="@(string.IsNullOrEmpty(Model.AvatarPath) ? "/images/default-logo.png" : Model.AvatarPath)" 
+                     onerror="this.src='https://api.dicebear.com/7.x/initials/svg?seed=@(Model.CompanyName ?? "Company")'" 
+                     class="profile-avatar" alt="Logo" />
+            </div>
+            <div class="text-center text-md-start">
+                <h2 class="fw-bold mb-1">@(string.IsNullOrEmpty(Model.CompanyName) ? "Tên công ty chưa cập nhật" : Model.CompanyName)</h2>
+                <p class="text-secondary mb-2"><i class="bi bi-geo-alt me-1"></i>@(string.IsNullOrEmpty(Model.AddressDetail) ? "Chưa cập nhật địa chỉ" : $"{Model.AddressDetail} - {Model.SelectedWard} - {Model.SelectedProvince}")</p>
+                <span class="badge bg-secondary bg-opacity-20 text-info border border-info border-opacity-20">Nhà Tuyển Dụng</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Edit Profile Column -->
+        <div class="col-lg-8 mb-4">
+            <div class="card-custom">
+                <h4 class="fw-bold mb-4 border-bottom border-secondary pb-2"><i class="bi bi-building-fill text-info me-2"></i> Thông Tin Doanh Nghiệp</h4>
+                
+                <form method="post" asp-page-handler="Update" enctype="multipart/form-data">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="FullName" class="form-label text-secondary">Tên Người Đại Diện</label>
+                            <input asp-for="FullName" class="form-control form-control-custom" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label text-secondary">SĐT Người Đại Diện</label>
+                            <input asp-for="Phone" class="form-control form-control-custom" />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="CompanyName" class="form-label text-secondary">Tên Công Ty / Cửa Hàng</label>
+                            <input asp-for="CompanyName" class="form-control form-control-custom" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Website" class="form-label text-secondary">Website công ty</label>
+                            <input asp-for="Website" type="url" class="form-control form-control-custom" placeholder="https://example.com" />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary">Tỉnh / Thành phố trụ sở</label>
+                            <select id="provinceSelect" class="form-select form-select-custom" required>
+                                <option value="">-- Chọn Tỉnh / Thành phố --</option>
+                            </select>
+                            <input type="hidden" asp-for="SelectedProvince" id="provinceHidden" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary">Phường / Xã trụ sở</label>
+                            <select id="wardSelect" class="form-select form-select-custom" required disabled>
+                                <option value="">-- Chọn Phường / Xã --</option>
+                            </select>
+                            <input type="hidden" asp-for="SelectedWard" id="wardHidden" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="AddressDetail" class="form-label text-secondary">Địa Chỉ Chi Tiết (Số nhà, đường)</label>
+                            <input asp-for="AddressDetail" class="form-control form-control-custom" required />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="ZaloPhone" class="form-label text-secondary">Số Điện Thoại Zalo</label>
+                            <input asp-for="ZaloPhone" class="form-control form-control-custom" placeholder="0912345678" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="FacebookLink" class="form-label text-secondary">Link Fanpage / Facebook</label>
+                            <input asp-for="FacebookLink" type="url" class="form-control form-control-custom" placeholder="https://facebook.com/company" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="CompanyDescription" class="form-label text-secondary">Mô tả doanh nghiệp</label>
+                        <textarea asp-for="CompanyDescription" class="form-control form-control-custom" rows="4" placeholder="Giới thiệu quy mô công ty, các lĩnh vực hoạt động chính..."></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-secondary">Logo Doanh Nghiệp (Ảnh đại diện)</label>
+                        <input type="file" name="logoFile" class="form-control form-control-custom" accept="image/*" />
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient px-4"><i class="bi bi-save me-1"></i> Lưu Thay Đổi</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Security & Settings Column -->
+        <div class="col-lg-4">
+            <div class="card-custom mb-4">
+                <h4 class="fw-bold mb-4 border-bottom border-secondary pb-2"><i class="bi bi-key-fill text-info me-2"></i> Đổi Mật Khẩu</h4>
+                
+                <form method="post" asp-page-handler="ChangePassword">
+                    <div class="mb-3">
+                        <label asp-for="CurrentPassword" class="form-label text-secondary">Mật khẩu hiện tại</label>
+                        <input asp-for="CurrentPassword" type="password" class="form-control form-control-custom" required />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NewPassword" class="form-label text-secondary">Mật khẩu mới</label>
+                        <input asp-for="NewPassword" type="password" class="form-control form-control-custom" required minlength="6" />
+                    </div>
+                    <button type="submit" class="btn btn-outline-custom w-100"><i class="bi bi-shield-lock me-1"></i> Đổi Mật Khẩu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/location-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initLocationDropdowns('provinceSelect', 'wardSelect', 'provinceHidden', 'wardHidden', '@Html.Raw(Model.SelectedProvince)', '@Html.Raw(Model.SelectedWard)');
+        });
+    </script>
+}

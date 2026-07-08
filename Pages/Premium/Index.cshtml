@@ -1,0 +1,76 @@
+@page
+@model JobGenZZ.Pages.Premium.IndexModel
+@{
+    ViewData["Title"] = "Nâng cấp Premium";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Nâng cấp tài khoản JobZ Premium</h2>
+        <p class="text-muted">Chọn gói dịch vụ phù hợp nhất với bạn để mở khóa các tính năng độc quyền.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <!-- Gói 1 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4 d-flex flex-column">
+                    <h5 class="card-title text-muted text-uppercase text-center mb-3">Premium 1 tháng</h5>
+                    <h3 class="card-price text-center fw-bold mb-4">98.000 VNĐ</h3>
+                    <ul class="list-unstyled flex-grow-1">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Được ưu tiên hiển thị hồ sơ trước nhà tuyển dụng.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ứng tuyển không giới hạn.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Mở khóa tất cả tin tuyển dụng Premium.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Nhận thông báo việc làm sớm nhất.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Hỗ trợ khách hàng 24/7.</li>
+                    </ul>
+                    <a asp-page="/Premium/Confirm" asp-route-package="1" class="btn btn-gradient text-white w-100 fw-bold py-2 mt-3">Chọn gói</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gói 2 -->
+        <div class="col-lg-4 col-md-6 mb-4 mt-4 mt-md-0">
+            <div class="card h-100 shadow border-primary position-relative" style="border-width: 2px !important;">
+                <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-warning text-dark px-3 py-2 fw-bold shadow-sm" style="font-size: 0.9rem; white-space: nowrap;">
+                    <i class="bi bi-star-fill me-1"></i>Được lựa chọn nhiều nhất
+                </div>
+                <div class="card-body p-4 d-flex flex-column mt-2">
+                    <h5 class="card-title text-primary text-uppercase text-center mb-3">Premium 3 tháng</h5>
+                    <h3 class="card-price text-center fw-bold text-primary mb-1">199.000 VNĐ</h3>
+                    <p class="text-center text-danger small mb-4 fw-bold">Tiết kiệm gần 33% so với mua từng tháng</p>
+                    <ul class="list-unstyled flex-grow-1">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Toàn bộ quyền lợi của gói 1 tháng.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Hồ sơ được ưu tiên cao hơn trong kết quả tìm kiếm.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Huy hiệu Premium trên hồ sơ.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Nhận báo cáo thống kê lượt xem hồ sơ.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Được ưu tiên tham gia các sự kiện tuyển dụng.</li>
+                    </ul>
+                    <a asp-page="/Premium/Confirm" asp-route-package="3" class="btn btn-gradient text-white w-100 fw-bold py-2 mt-3">Chọn gói</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gói 3 -->
+        <div class="col-lg-4 col-md-6 mb-4 mt-4 mt-lg-0">
+            <div class="card h-100 shadow border-info position-relative" style="border-width: 2px !important;">
+                <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-info text-white px-3 py-2 fw-bold shadow-sm" style="font-size: 0.9rem; white-space: nowrap;">
+                    💎 Tiết kiệm nhất
+                </div>
+                <div class="card-body p-4 d-flex flex-column mt-2">
+                    <h5 class="card-title text-info text-uppercase text-center mb-3">Premium 6 tháng</h5>
+                    <h3 class="card-price text-center fw-bold text-info mb-4">599.000 VNĐ</h3>
+                    <ul class="list-unstyled flex-grow-1">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Bao gồm toàn bộ quyền lợi của hai gói trước.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Hồ sơ luôn được ưu tiên hiển thị.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Hỗ trợ tư vấn nghề nghiệp.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Ưu tiên xét duyệt hồ sơ.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Truy cập các khóa học kỹ năng miễn phí.</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Ưu đãi dành riêng cho thành viên lâu dài.</li>
+                    </ul>
+                    <a asp-page="/Premium/Confirm" asp-route-package="6" class="btn btn-gradient text-white w-100 fw-bold py-2 mt-3">Chọn gói</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

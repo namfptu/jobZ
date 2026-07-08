@@ -1,0 +1,510 @@
+@page
+@model JobGenZZ.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Hệ thống Quản Trị";
+    var successMsg = TempData["SuccessMessage"] as string;
+    var errorMsg = TempData["ErrorMessage"] as string;
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold mb-4"><span class="gradient-text"><i class="bi bi-speedometer2 me-2"></i> Bảng Điều Khiển Admin</span></h2>
+
+    <!-- Alert Messaging -->
+    @if (!string.IsNullOrEmpty(successMsg))
+    {
+        <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 rounded-3 p-3 mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i> @successMsg
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(errorMsg))
+    {
+        <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 rounded-3 p-3 mb-4">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @errorMsg
+        </div>
+    }
+
+    <!-- Stat Dashboard Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-6 col-md-4 col-lg">
+            <div class="stat-widget">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.TotalUsers</h3>
+                    <span class="text-secondary small">Tổng Người Dùng</span>
+                </div>
+                <i class="bi bi-people stat-icon text-info"></i>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <div class="stat-widget">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.TotalJobs</h3>
+                    <span class="text-secondary small">Tin Tuyển Dụng</span>
+                </div>
+                <i class="bi bi-briefcase stat-icon text-purple"></i>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <div class="stat-widget">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.PendingJobs.Count</h3>
+                    <span class="text-secondary small">Tin Chờ Duyệt</span>
+                </div>
+                <i class="bi bi-hourglass-split stat-icon text-warning"></i>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <div class="stat-widget">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.ActiveReports.Count</h3>
+                    <span class="text-secondary small">Báo Cáo Vi Phạm</span>
+                </div>
+                <i class="bi bi-flag stat-icon text-danger"></i>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <div class="stat-widget">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.TotalApplications</h3>
+                    <span class="text-secondary small">Tổng Lượt Ứng Tuyển</span>
+                </div>
+                <i class="bi bi-send-check stat-icon text-success"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Section -->
+    <div class="card-custom p-0 overflow-hidden mb-5">
+        <div class="bg-dark bg-opacity-35 p-3 border-bottom border-secondary border-opacity-30">
+            <ul class="nav nav-pills" id="adminTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active text-light px-4" id="jobs-tab" data-bs-toggle="tab" data-bs-target="#jobs" type="button" role="tab" aria-controls="jobs" aria-selected="true">
+                        <i class="bi bi-check-circle me-1"></i> Duyệt Bài Đăng (@Model.PendingJobs.Count)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-light px-4" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" role="tab" aria-controls="users" aria-selected="false">
+                        <i class="bi bi-person-gear me-1"></i> Quản Lý Tài Khoản
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-light px-4" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reports" type="button" role="tab" aria-controls="reports" aria-selected="false">
+                        <i class="bi bi-exclamation-octagon me-1"></i> Báo Cáo (@Model.ActiveReports.Count)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-light px-4" id="notif-tab" data-bs-toggle="tab" data-bs-target="#notif" type="button" role="tab" aria-controls="notif" aria-selected="false">
+                        <i class="bi bi-bell-fill me-1"></i> Gửi Thông Báo Hệ Thống
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link text-light px-4" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats" type="button" role="tab" aria-controls="stats" aria-selected="false">
+                        <i class="bi bi-bar-chart-fill me-1"></i> Thống Kê
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content p-4" id="adminTabContent">
+            <!-- TAB 1: JOB APPROVAL -->
+            <div class="tab-pane fade show active" id="jobs" role="tabpanel" aria-labelledby="jobs-tab">
+                <h4 class="fw-bold mb-3 text-light">Tin tuyển dụng đang chờ phê duyệt</h4>
+                @if (Model.PendingJobs.Count == 0)
+                {
+                    <p class="text-secondary mb-0">Không có tin tuyển dụng nào cần xét duyệt.</p>
+                }
+                else
+                {
+                    <div class="row g-4">
+                        @foreach (var job in Model.PendingJobs)
+                        {
+                            <div class="col-md-6">
+                                <div class="card-custom bg-dark bg-opacity-20 border-secondary">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="badge bg-secondary bg-opacity-20 text-info">@job.Category?.CategoryName</span>
+                                        <small class="text-secondary">Ngày đăng: @job.PostDate?.ToString("dd/MM/yyyy")</small>
+                                    </div>
+                                    <h5 class="fw-bold text-light mb-1">@job.Title</h5>
+                                    <p class="text-secondary small mb-2"><i class="bi bi-building"></i> @job.Recruiter?.CompanyName</p>
+                                    
+                                    <div class="p-2.5 bg-dark bg-opacity-40 rounded-3 text-secondary small mb-3">
+                                        <strong>Mô tả:</strong> @job.Description
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <span class="text-success fw-bold small"><i class="bi bi-cash-stack"></i> @(job.Salary.HasValue ? job.Salary.Value.ToString("N0") + " VNĐ" : "Thỏa thuận")</span>
+                                        <div class="d-flex gap-2">
+                                            <form method="post" asp-page-handler="RejectJob" asp-route-id="@job.JobId">
+                                                <button type="submit" class="btn btn-outline-custom text-danger border-danger border-opacity-10 btn-sm">Từ Chối</button>
+                                            </form>
+                                            <form method="post" asp-page-handler="ApproveJob" asp-route-id="@job.JobId">
+                                                <button type="submit" class="btn btn-success btn-sm px-3">Phê Duyệt</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- TAB 2: USERS MANAGEMENT -->
+            <div class="tab-pane fade" id="users" role="tabpanel" aria-labelledby="users-tab">
+                <h4 class="fw-bold mb-3 text-light">Danh sách tài khoản người dùng</h4>
+                <div class="table-responsive">
+                    <table class="table table-custom align-middle">
+                        <thead>
+                            <tr>
+                                <th>Họ và Tên</th>
+                                <th>Email</th>
+                                <th>Số Điện Thoại</th>
+                                <th>Vai Trò</th>
+                                <th>Trạng Thái</th>
+                                <th class="text-end">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model.UsersList)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">@user.FullName</div>
+                                        <small class="text-muted">Đăng ký: @user.CreatedAt?.ToString("dd/MM/yyyy")</small>
+                                    </td>
+                                    <td>@user.Email</td>
+                                    <td>@(user.Phone ?? "N/A")</td>
+                                    <td>
+                                        <span class="badge-custom @(user.Role == "Student" ? "badge-pending" : user.Role == "Recruiter" ? "badge-completed" : "badge-accepted")">
+                                            @user.Role
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge-custom @(user.Status == "Active" ? "badge-accepted" : "badge-rejected")">
+                                            @(user.Status == "Active" ? "Hoạt động" : "Bị khóa")
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <!-- Block/Unblock toggle -->
+                                            <form method="post" asp-page-handler="BlockUser" asp-route-id="@user.UserId" class="d-inline">
+                                                <button type="submit" class="btn btn-outline-custom btn-sm @(user.Status == "Active" ? "text-warning border-warning" : "text-success border-success") border-opacity-20">
+                                                    <i class="bi @(user.Status == "Active" ? "bi-lock" : "bi-unlock")"></i> @(user.Status == "Active" ? "Khóa" : "Mở Khóa")
+                                                </button>
+                                            </form>
+                                            
+                                            <!-- Permanent delete -->
+                                            <form method="post" asp-page-handler="DeleteUser" asp-route-id="@user.UserId" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa vĩnh viễn người dùng này? Thao tác này sẽ xóa tất cả hồ sơ, bài đăng, và ứng tuyển liên quan.')">
+                                                <button type="submit" class="btn btn-outline-custom text-danger border-danger border-opacity-20 btn-sm">
+                                                    <i class="bi bi-trash"></i> Xóa
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: REPORTS MANAGEMENT -->
+            <div class="tab-pane fade" id="reports" role="tabpanel" aria-labelledby="reports-tab">
+                <h4 class="fw-bold mb-3 text-light">Danh sách báo cáo vi phạm cần xử lý</h4>
+                @if (Model.ActiveReports.Count == 0)
+                {
+                    <p class="text-secondary mb-0">Không có báo cáo vi phạm nào chưa xử lý.</p>
+                }
+                else
+                {
+                    <div class="row g-3">
+                        @foreach (var report in Model.ActiveReports)
+                        {
+                            <div class="col-md-6">
+                                <div class="card-custom border-danger border-opacity-20">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <strong class="text-danger"><i class="bi bi-flag-fill"></i> Báo cáo mới</strong>
+                                        <small class="text-secondary">@report.CreatedAt?.ToString("dd/MM/yyyy HH:mm")</small>
+                                    </div>
+                                    <p class="text-secondary small mb-2">Người báo cáo: <strong class="text-light">@report.Reporter?.FullName</strong> (ID: @report.ReporterId)</p>
+                                    <p class="text-secondary small mb-2">Đối tượng bị báo cáo: <strong class="text-light">@report.ReportedUser?.FullName</strong> (ID: @report.ReportedUserId)</p>
+                                    
+                                    <div class="p-3 bg-dark bg-opacity-35 rounded-3 border border-secondary border-opacity-30 text-light small mb-3">
+                                        <strong>Lý do báo cáo:</strong> @report.Reason
+                                    </div>
+
+                                    <div class="d-flex justify-content-end gap-2 mt-2">
+                                        <form method="post" asp-page-handler="BlockUser" asp-route-id="@report.ReportedUserId">
+                                            <button type="submit" class="btn btn-outline-custom text-warning border-warning border-opacity-10 btn-sm">Khóa Đối Tượng</button>
+                                        </form>
+                                        <form method="post" asp-page-handler="ResolveReport" asp-route-id="@report.ReportId">
+                                            <button type="submit" class="btn btn-danger btn-sm">Đã Giải Quyết</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- TAB 4: BROADCAST MESSAGE -->
+            <div class="tab-pane fade" id="notif" role="tabpanel" aria-labelledby="notif-tab">
+                <h4 class="fw-bold mb-3 text-light">Phát sóng thông báo tới toàn hệ thống</h4>
+                <p class="text-secondary small">Nội dung này sẽ được lưu gửi tới hòm thư thông báo của tất cả mọi người dùng trong hệ thống.</p>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <form method="post" asp-page-handler="SendGlobalNotification">
+                            <div class="mb-3">
+                                <label class="form-label text-secondary">Tiêu đề thông báo</label>
+                                <input name="title" class="form-control form-control-custom" placeholder="Ví dụ: Bảo trì hệ thống định kỳ" required />
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-secondary">Nội dung thông báo chi tiết</label>
+                                <textarea name="content" class="form-control form-control-custom" rows="5" placeholder="Nhập nội dung thông báo..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100 py-2.5">
+                                Phát Sóng Thông Báo <i class="bi bi-broadcast ms-1"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: STATISTICS -->
+            <div class="tab-pane fade" id="stats" role="tabpanel" aria-labelledby="stats-tab">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold text-light mb-0">Thống kê tổng quan hệ thống</h4>
+                    <div class="btn-group btn-group-neon" role="group">
+                        <button type="button" class="btn active" onclick="updateAdminUsersChart('day', this)">Ngày</button>
+                        <button type="button" class="btn" onclick="updateAdminUsersChart('week', this)">Tuần</button>
+                        <button type="button" class="btn" onclick="updateAdminUsersChart('month', this)">Tháng</button>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="chart-container-glass dark-mode h-100">
+                            <h6 class="chart-title-glow position-relative z-1"><i class="bi bi-people-fill me-2"></i>Người Dùng Mới Đăng Ký</h6>
+                            <div style="position: relative; height: 320px; width: 100%; z-index: 1;">
+                                <canvas id="usersChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="chart-container-glass dark-mode h-100">
+                            <h6 class="chart-title-glow position-relative z-1"><i class="bi bi-pie-chart-fill me-2"></i>Trạng Thái Ứng Tuyển</h6>
+                            <div style="position: relative; height: 320px; width: 100%; z-index: 1;">
+                                <canvas id="appStatusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="chart-container-glass dark-mode h-100">
+                            <h6 class="chart-title-glow position-relative z-1"><i class="bi bi-arrow-left-right me-2"></i>Tin Tuyển Dụng vs Lượt Ứng Tuyển (6 Tháng)</h6>
+                            <div style="position: relative; height: 280px; width: 100%; z-index: 1;">
+                                <canvas id="compareChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="chart-container-glass dark-mode h-100">
+                            <h6 class="chart-title-glow position-relative z-1"><i class="bi bi-tags-fill me-2"></i>Tin Đăng Theo Ngành Nghề</h6>
+                            <div style="position: relative; height: 280px; width: 100%; z-index: 1;">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="chart-container-glass dark-mode h-100">
+                            <h6 class="chart-title-glow position-relative z-1"><i class="bi bi-star-fill me-2"></i>Top 5 Công Việc Nổi Bật (Nhiều Ứng Viên)</h6>
+                            <div style="position: relative; height: 320px; width: 100%; z-index: 1;">
+                                <canvas id="topJobsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const adminChartData = {
+            users: {
+                day: { labels: @Html.Raw(Model.ChartNewUsersByDayLabels), data: @Html.Raw(Model.ChartNewUsersByDayData) },
+                week: { labels: @Html.Raw(Model.ChartNewUsersByWeekLabels), data: @Html.Raw(Model.ChartNewUsersByWeekData) },
+                month: { labels: @Html.Raw(Model.ChartNewUsersByMonthLabels), data: @Html.Raw(Model.ChartNewUsersByMonthData) }
+            },
+            compare: {
+                labels: @Html.Raw(Model.ChartCompareLabels),
+                jobs: @Html.Raw(Model.ChartCompareJobsData),
+                apps: @Html.Raw(Model.ChartCompareAppsData)
+            },
+            status: {
+                labels: @Html.Raw(Model.ChartAppStatusLabels),
+                data: @Html.Raw(Model.ChartAppStatusData)
+            },
+            category: {
+                labels: @Html.Raw(Model.ChartCategoryLabels),
+                data: @Html.Raw(Model.ChartCategoryData)
+            },
+            topJobs: {
+                labels: @Html.Raw(Model.ChartTopJobsLabels),
+                data: @Html.Raw(Model.ChartTopJobsData)
+            }
+        };
+
+        let usersChart;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.font.family = "'Lexend', sans-serif";
+
+            // 1. Users Line Chart
+            const ctxUsers = document.getElementById('usersChart').getContext('2d');
+            let gradUsers = ctxUsers.createLinearGradient(0, 0, 0, 400);
+            gradUsers.addColorStop(0, 'rgba(59, 130, 246, 0.4)');
+            gradUsers.addColorStop(1, 'rgba(59, 130, 246, 0)');
+
+            usersChart = new Chart(ctxUsers, {
+                type: 'line',
+                data: {
+                    labels: adminChartData.users.day.labels,
+                    datasets: [{
+                        label: 'Người dùng mới',
+                        data: adminChartData.users.day.data,
+                        borderColor: '#3b82f6',
+                        backgroundColor: gradUsers,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#0f172a',
+                        pointBorderColor: '#3b82f6',
+                        pointBorderWidth: 2,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { stepSize: 1 } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 2. App Status Doughnut
+            new Chart(document.getElementById('appStatusChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: adminChartData.status.labels,
+                    datasets: [{
+                        data: adminChartData.status.data,
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444', '#64748b'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#e2e8f0', usePointStyle: true, padding: 20 } }
+                    }
+                }
+            });
+
+            // 3. Compare Bar Chart (Jobs vs Apps)
+            new Chart(document.getElementById('compareChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: adminChartData.compare.labels,
+                    datasets: [
+                        { label: 'Việc Đăng Lên', data: adminChartData.compare.jobs, backgroundColor: '#8b5cf6', borderRadius: 4 },
+                        { label: 'Lượt Ứng Tuyển', data: adminChartData.compare.apps, backgroundColor: '#06b6d4', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#e2e8f0', usePointStyle: true } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 4. Category Doughnut
+            new Chart(document.getElementById('categoryChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: adminChartData.category.labels,
+                    datasets: [{
+                        data: adminChartData.category.data,
+                        backgroundColor: ['#3b82f6', '#f43f5e', '#10b981', '#f59e0b', '#8b5cf6', '#06b6d4'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { color: '#e2e8f0', usePointStyle: true } }
+                    }
+                }
+            });
+
+            // 5. Top Jobs Horizontal Bar
+            const ctxTop = document.getElementById('topJobsChart').getContext('2d');
+            let gradTop = ctxTop.createLinearGradient(0, 0, 400, 0);
+            gradTop.addColorStop(0, '#f59e0b');
+            gradTop.addColorStop(1, '#f43f5e');
+
+            new Chart(ctxTop, {
+                type: 'bar',
+                data: {
+                    labels: adminChartData.topJobs.labels,
+                    datasets: [{
+                        label: 'Số Ứng Viên',
+                        data: adminChartData.topJobs.data,
+                        backgroundColor: gradTop,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { stepSize: 1 } },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+
+        function updateAdminUsersChart(period, btn) {
+            document.querySelectorAll('.btn-group-neon .btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            usersChart.data.labels = adminChartData.users[period].labels;
+            usersChart.data.datasets[0].data = adminChartData.users[period].data;
+            usersChart.update();
+        }
+    </script>
+}

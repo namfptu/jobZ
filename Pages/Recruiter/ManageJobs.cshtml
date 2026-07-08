@@ -1,0 +1,120 @@
+@page
+@model JobGenZZ.Pages.Recruiter.ManageJobsModel
+@{
+    ViewData["Title"] = "Quản Lý Tin Tuyển Dụng";
+    var successMsg = TempData["SuccessMessage"] as string;
+}
+
+<div class="container mt-4">
+    <!-- Header Block -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><span class="gradient-text"><i class="bi bi-folder2-open me-2"></i> Quản Lý Tin Tuyển Dụng</span></h2>
+            <p class="text-secondary mb-0">Quản lý bài tuyển dụng, theo dõi số lượng ứng tuyển và trạng thái xét duyệt.</p>
+        </div>
+        <a asp-page="/Recruiter/SaveJob" class="btn btn-gradient">
+            <i class="bi bi-plus-circle me-1"></i> Đăng Tin Mới
+        </a>
+    </div>
+
+    <!-- Alert Success -->
+    @if (!string.IsNullOrEmpty(successMsg))
+    {
+        <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 rounded-3 p-3 mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i> @successMsg
+        </div>
+    }
+
+    <!-- Table Card -->
+    @if (Model.JobPosts.Count == 0)
+    {
+        <div class="card-custom text-center py-5">
+            <i class="bi bi-clipboard2-plus fs-1 text-secondary"></i>
+            <h5 class="mt-3 text-secondary">Bạn chưa đăng tin tuyển dụng nào</h5>
+            <p class="text-muted small">Bắt đầu thu hút ứng viên bằng cách tạo tin tuyển dụng đầu tiên của bạn.</p>
+            <a asp-page="/Recruiter/SaveJob" class="btn btn-gradient mt-2">Đăng Tin Ngay</a>
+        </div>
+    }
+    else
+    {
+        <div class="card-custom p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-custom align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Tin Tuyển Dụng</th>
+                            <th>Khu Vực</th>
+                            <th>Thời Hạn</th>
+                            <th>Ứng Viên</th>
+                            <th>Trạng Thái</th>
+                            <th class="text-end pe-4">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var job in Model.JobPosts)
+                        {
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="fw-bold text-light">@job.Title</div>
+                                    <small class="text-secondary">Ngành: @(job.Category?.CategoryName ?? "N/A")</small>
+                                </td>
+                                <td>@(job.Location?.City ?? "N/A")</td>
+                                <td>@(job.Deadline?.ToString("dd/MM/yyyy") ?? "N/A")</td>
+                                <td>
+                                    <a asp-page="/Recruiter/Candidates" asp-route-jobId="@job.JobId" class="text-info text-decoration-none">
+                                        <strong>@job.Applications.Count</strong> ứng viên
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="badge-custom @(job.Status switch {
+                                        "Active" => "badge-accepted",
+                                        "Pending" => "badge-pending",
+                                        "Hidden" => "badge-rejected",
+                                        _ => "badge-pending"
+                                    })">
+                                        @(job.Status switch {
+                                            "Active" => "Đang hoạt động",
+                                            "Pending" => "Chờ duyệt",
+                                            "Hidden" => "Đã ẩn",
+                                            _ => job.Status
+                                        })
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <!-- Candidates Hub -->
+                                        <a asp-page="/Recruiter/Candidates" asp-route-jobId="@job.JobId" class="btn btn-outline-custom btn-sm text-info border-info border-opacity-10" title="Xem ứng viên">
+                                            <i class="bi bi-people"></i> Ứng Viên
+                                        </a>
+
+                                        <!-- Edit -->
+                                        <a asp-page="/Recruiter/SaveJob" asp-route-id="@job.JobId" class="btn btn-outline-custom btn-sm" title="Chỉnh sửa">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+
+                                        <!-- Hide / Show Toggle -->
+                                        @if (job.Status == "Active" || job.Status == "Hidden")
+                                        {
+                                            <form method="post" asp-page-handler="ToggleStatus" asp-route-id="@job.JobId" class="d-inline">
+                                                <button type="submit" class="btn btn-outline-custom btn-sm" title="@(job.Status == "Active" ? "Ẩn tin" : "Hiển thị tin")">
+                                                    <i class="bi @(job.Status == "Active" ? "bi-eye-slash-fill" : "bi-eye-fill")"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <!-- Delete -->
+                                        <form method="post" asp-page-handler="Delete" asp-route-id="@job.JobId" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa tin tuyển dụng này? Tất cả các hồ sơ ứng tuyển liên quan cũng sẽ bị xóa.')">
+                                            <button type="submit" class="btn btn-outline-custom text-danger border-danger border-opacity-10 btn-sm" title="Xóa tin">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

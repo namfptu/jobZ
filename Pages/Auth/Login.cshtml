@@ -1,0 +1,55 @@
+@page
+@model JobGenZZ.Pages.Auth.LoginModel
+@{
+    ViewData["Title"] = "Đăng Nhập";
+}
+
+<div class="row justify-content-center align-items-center mt-5">
+    <div class="col-md-5">
+        <div class="card-custom">
+            <div class="text-center mb-4">
+                <i class="bi bi-shield-lock fs-1 text-info"></i>
+                <h2 class="mt-2 font-weight-bold"><span class="gradient-text">Chào Mừng Trở Lại</span></h2>
+                <p class="text-secondary">Đăng nhập để tìm kiếm việc làm & quản lý ứng viên</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 rounded-3 p-3 mb-4" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label text-secondary">Địa chỉ Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-envelope"></i></span>
+                        <input asp-for="Email" type="email" class="form-control form-control-custom" placeholder="student@example.com" required autocomplete="email" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label text-secondary">Mật khẩu</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-key"></i></span>
+                        <input asp-for="Password" type="password" class="form-control form-control-custom" placeholder="••••••••" required autocomplete="current-password" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gradient w-100 py-2.5 mb-3">
+                    Đăng Nhập <i class="bi bi-box-arrow-in-right ms-1"></i>
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <span class="text-secondary small">Chưa có tài khoản?</span>
+                <a asp-page="/Auth/Register" class="text-info small ms-1 text-decoration-none fw-bold">Đăng ký ngay</a>
+            </div>
+            
+            <div class="text-center mt-2">
+                <a href="#" class="text-secondary small text-decoration-none" onclick="alert('Vui lòng liên hệ Admin qua email admin@jobzone.com để được cấp lại mật khẩu.')">Quên mật khẩu?</a>
+            </div>
+        </div>
+    </div>
+</div>

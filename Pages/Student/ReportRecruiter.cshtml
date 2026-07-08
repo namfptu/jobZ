@@ -1,0 +1,52 @@
+@page "{id:int}"
+@model JobGenZZ.Pages.Student.ReportRecruiterModel
+@{
+    ViewData["Title"] = "Báo Cáo Vi Phạm";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card-custom border-danger border-opacity-20">
+            <div class="text-center mb-4">
+                <i class="bi bi-exclamation-octagon-fill fs-1 text-danger"></i>
+                <h2 class="mt-2 fw-bold"><span class="gradient-text">Báo Cáo Vi Phạm</span></h2>
+                <p class="text-secondary">Giúp cộng đồng sinh viên an toàn hơn bằng cách báo cáo các tin tuyển dụng giả mạo, scam hoặc quỵt lương.</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 rounded-3 p-3 mb-4 text-center">
+                    <i class="bi bi-check-circle-fill me-2"></i> @Model.SuccessMessage
+                    <div class="mt-3">
+                        <a asp-page="/Jobs/Details" asp-route-id="@Model.Job.JobId" class="btn btn-gradient btn-sm">Quay Lại Tin Tuyển Dụng</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 rounded-3 p-3 mb-4">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+                    </div>
+                }
+
+                <div class="p-3 bg-dark bg-opacity-20 border border-secondary border-opacity-30 rounded-3 mb-4">
+                    <div class="fw-bold text-light">Tin tuyển dụng: @Model.Job.Title</div>
+                    <span class="text-secondary small"><i class="bi bi-building"></i> @Model.Job.Recruiter?.CompanyName</span>
+                </div>
+
+                <form method="post">
+                    <div class="mb-4">
+                        <label asp-for="Reason" class="form-label text-secondary">Chi tiết hành vi vi phạm</label>
+                        <textarea asp-for="Reason" class="form-control form-control-custom" rows="6" placeholder="Vui lòng cung cấp chi tiết như: thông tin sai sự thật, thu phí ứng viên, đe dọa, chậm lương, quỵt lương hoặc lừa đảo..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 py-2.5">
+                        Gửi Báo Cáo <i class="bi bi-flag ms-1"></i>
+                    </button>
+                </form>
+            }
+        </div>
+    </div>
+</div>

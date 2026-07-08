@@ -1,0 +1,58 @@
+@page
+@model JobGenZZ.Pages.Premium.PaymentModel
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow border-0">
+                <div class="card-body p-4 text-center">
+                    <h3 class="card-title mb-4 fw-bold">Thanh toán qua QR Code</h3>
+                    
+                    <div class="alert alert-info py-2 mb-4 text-start" role="alert">
+                        <small>
+                            <i class="bi bi-info-circle-fill me-1"></i>
+                            Vui lòng quét mã QR bằng ứng dụng ngân hàng để thanh toán. 
+                            Hệ thống sẽ tự động xác nhận giao dịch sau khi nhận được tiền.
+                        </small>
+                    </div>
+                    
+                    <div class="mb-4 bg-light p-3 rounded d-inline-block border">
+                        <!-- Use the real QR Code Image uploaded by user -->
+                        <img src="~/images/qr.png" alt="QR Code" class="img-fluid" style="max-width: 250px; border-radius: 8px;" />
+                    </div>
+
+                    <div class="text-start bg-light p-3 rounded mb-4 border">
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted">Ngân hàng nhận:</div>
+                            <div class="col-7 fw-bold">TPBank</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted">Tên tài khoản:</div>
+                            <div class="col-7 fw-bold">NGUYEN NHU QUYNH</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted">Số tài khoản:</div>
+                            <div class="col-7 fw-bold">0000 0762 311</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5 text-muted">Số tiền:</div>
+                            <div class="col-7 fw-bold text-danger">@Model.Price</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-5 text-muted">Nội dung CK:</div>
+                            <div class="col-7 fw-bold text-primary">@Model.OrderId</div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-outline-secondary fw-bold py-2"><i class="bi bi-download me-2"></i>Tải mã QR</button>
+                        <a asp-page="/Premium/Success" asp-route-package="@Model.PackageName" asp-route-order="@Model.OrderId" class="btn btn-gradient fw-bold py-3 fs-5 mt-2">Tôi đã thanh toán</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

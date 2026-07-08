@@ -1,0 +1,510 @@
+USE [master]
+GO
+/****** Object:  Database [StudentJobZone]    Script Date: 6/7/2026 7:35:47 PM ******/
+CREATE DATABASE [StudentJobZone]
+GO
+ALTER DATABASE [StudentJobZone] SET COMPATIBILITY_LEVEL = 150
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [StudentJobZone].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [StudentJobZone] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [StudentJobZone] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [StudentJobZone] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [StudentJobZone] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [StudentJobZone] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [StudentJobZone] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [StudentJobZone] SET  MULTI_USER 
+GO
+ALTER DATABASE [StudentJobZone] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [StudentJobZone] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [StudentJobZone] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [StudentJobZone] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [StudentJobZone] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [StudentJobZone] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [StudentJobZone] SET QUERY_STORE = OFF
+GO
+USE [StudentJobZone]
+GO
+/****** Object:  Table [dbo].[Applications]    Script Date: 6/7/2026 7:35:47 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Applications](
+	[ApplicationID] [int] IDENTITY(1,1) NOT NULL,
+	[JobID] [int] NULL,
+	[StudentID] [int] NULL,
+	[CVFile] [varchar](255) NULL,
+	[Message] [nvarchar](500) NULL,
+	[ApplyDate] [datetime] NULL,
+	[Status] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ApplicationID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[JobCategories]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[JobCategories](
+	[CategoryID] [int] IDENTITY(1,1) NOT NULL,
+	[CategoryName] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CategoryID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[JobPosts]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[JobPosts](
+	[JobID] [int] IDENTITY(1,1) NOT NULL,
+	[RecruiterID] [int] NULL,
+	[CategoryID] [int] NULL,
+	[LocationID] [int] NULL,
+	[Title] [nvarchar](200) NOT NULL,
+	[Description] [nvarchar](max) NULL,
+	[Requirement] [nvarchar](max) NULL,
+	[Salary] [decimal](18, 2) NULL,
+	[WorkType] [varchar](30) NULL,
+	[WorkStartTime] [datetime] NULL,
+	[WorkEndTime] [datetime] NULL,
+	[AddressDetail] [nvarchar](255) NULL,
+	[Quantity] [int] NULL,
+	[PostDate] [datetime] NULL,
+	[Deadline] [datetime] NULL,
+	[Status] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[JobID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Locations]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Locations](
+	[LocationID] [int] IDENTITY(1,1) NOT NULL,
+	[City] [nvarchar](100) NULL,
+	[District] [nvarchar](100) NULL,
+	[Ward] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[LocationID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Notifications]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Notifications](
+	[NotificationID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NULL,
+	[Title] [nvarchar](200) NULL,
+	[Content] [nvarchar](max) NULL,
+	[IsRead] [bit] NULL,
+	[CreatedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[NotificationID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RecruiterProfiles]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RecruiterProfiles](
+	[RecruiterID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NULL,
+	[CompanyName] [nvarchar](150) NULL,
+	[CompanyDescription] [nvarchar](max) NULL,
+	[Address] [nvarchar](255) NULL,
+	[FacebookLink] [varchar](255) NULL,
+	[ZaloPhone] [varchar](20) NULL,
+	[Website] [varchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[RecruiterID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Reports]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Reports](
+	[ReportID] [int] IDENTITY(1,1) NOT NULL,
+	[ReporterID] [int] NULL,
+	[ReportedUserID] [int] NULL,
+	[Reason] [nvarchar](1000) NULL,
+	[Status] [varchar](20) NULL,
+	[CreatedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ReportID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Reviews]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Reviews](
+	[ReviewID] [int] IDENTITY(1,1) NOT NULL,
+	[JobID] [int] NULL,
+	[ReviewerID] [int] NULL,
+	[TargetUserID] [int] NULL,
+	[Rating] [int] NULL,
+	[Comment] [nvarchar](1000) NULL,
+	[ReviewType] [varchar](30) NULL,
+	[ReviewDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ReviewID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SavedJobs]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SavedJobs](
+	[SavedID] [int] IDENTITY(1,1) NOT NULL,
+	[StudentID] [int] NULL,
+	[JobID] [int] NULL,
+	[SavedDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[SavedID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[StudentProfiles]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[StudentProfiles](
+	[StudentID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NULL,
+	[University] [nvarchar](150) NULL,
+	[Major] [nvarchar](100) NULL,
+	[Skills] [nvarchar](500) NULL,
+	[Experience] [nvarchar](max) NULL,
+	[CVFile] [varchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[StudentID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 6/7/2026 7:35:48 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[UserID] [int] IDENTITY(1,1) NOT NULL,
+	[FullName] [nvarchar](100) NOT NULL,
+	[Email] [varchar](100) NOT NULL,
+	[PasswordHash] [varchar](255) NOT NULL,
+	[Phone] [varchar](20) NULL,
+	[Avatar] [varchar](255) NULL,
+	[Role] [varchar](20) NULL,
+	[Status] [varchar](20) NULL,
+	[CreatedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[Applications] ON 
+
+INSERT [dbo].[Applications] ([ApplicationID], [JobID], [StudentID], [CVFile], [Message], [ApplyDate], [Status]) VALUES (1, 1, 1, N'/cvs/cv_nguyen_van_anh.pdf', N'Em rất mong có cơ hội thực tập tại công ty để nâng cao kiến thức C#.', CAST(N'2026-05-19T21:45:44.763' AS DateTime), N'Pending')
+INSERT [dbo].[Applications] ([ApplicationID], [JobID], [StudentID], [CVFile], [Message], [ApplyDate], [Status]) VALUES (2, 4, 1, N'/cvs/cv_1_eb11e11c-d06e-48ee-9723-987a25686b0a.docx', N'đẹp trai', CAST(N'2026-05-20T22:20:30.717' AS DateTime), N'Completed')
+INSERT [dbo].[Applications] ([ApplicationID], [JobID], [StudentID], [CVFile], [Message], [ApplyDate], [Status]) VALUES (3, 5, 1, N'/cvs/cv_1.pdf', N'dễ bảo', CAST(N'2026-05-21T14:11:28.747' AS DateTime), N'Completed')
+INSERT [dbo].[Applications] ([ApplicationID], [JobID], [StudentID], [CVFile], [Message], [ApplyDate], [Status]) VALUES (4, 6, 1, N'/cvs/cv_1.pdf', N'đạt yêu cầu', CAST(N'2026-06-03T20:31:30.767' AS DateTime), N'Completed')
+INSERT [dbo].[Applications] ([ApplicationID], [JobID], [StudentID], [CVFile], [Message], [ApplyDate], [Status]) VALUES (5, 7, 1, N'/cvs/cv_1.pdf', N'phù hợp', CAST(N'2026-06-03T20:37:44.630' AS DateTime), N'Accepted')
+SET IDENTITY_INSERT [dbo].[Applications] OFF
+GO
+SET IDENTITY_INSERT [dbo].[JobCategories] ON 
+
+INSERT [dbo].[JobCategories] ([CategoryID], [CategoryName]) VALUES (1, N'Technology & IT')
+INSERT [dbo].[JobCategories] ([CategoryID], [CategoryName]) VALUES (2, N'Food & Beverage')
+INSERT [dbo].[JobCategories] ([CategoryID], [CategoryName]) VALUES (3, N'Tutoring & Education')
+INSERT [dbo].[JobCategories] ([CategoryID], [CategoryName]) VALUES (4, N'Design & Marketing')
+INSERT [dbo].[JobCategories] ([CategoryID], [CategoryName]) VALUES (5, N'Retail & Sales')
+INSERT [dbo].[JobCategories] ([CategoryID], [CategoryName]) VALUES (6, N'Administrative & Office')
+INSERT [dbo].[JobCategories] ([CategoryID], [CategoryName]) VALUES (7, N'Others')
+SET IDENTITY_INSERT [dbo].[JobCategories] OFF
+GO
+SET IDENTITY_INSERT [dbo].[JobPosts] ON 
+
+INSERT [dbo].[JobPosts] ([JobID], [RecruiterID], [CategoryID], [LocationID], [Title], [Description], [Requirement], [Salary], [WorkType], [WorkStartTime], [WorkEndTime], [AddressDetail], [Quantity], [PostDate], [Deadline], [Status]) VALUES (1, 1, 1, 1, N'Thực tập sinh Lập trình .NET Core', N'Tìm kiếm các bạn sinh viên năm 3-4 chuyên ngành CNTT đam mê lập trình C# / .NET. Được đào tạo bài bản và tham gia dự án thực tế.', N'Hiểu biết cơ bản về OOP, C#. Nhiệt tình, có trách nhiệm. Làm việc tối thiểu 20h/tuần.', CAST(3000000.00 AS Decimal(18, 2)), N'Part-time', CAST(N'2026-05-20T08:00:00.000' AS DateTime), CAST(N'2026-05-20T12:00:00.000' AS DateTime), N'Tòa nhà FPT, Duy Tân', 5, CAST(N'2026-05-15T21:45:44.687' AS DateTime), CAST(N'2026-06-19T00:00:00.000' AS DateTime), N'Active')
+INSERT [dbo].[JobPosts] ([JobID], [RecruiterID], [CategoryID], [LocationID], [Title], [Description], [Requirement], [Salary], [WorkType], [WorkStartTime], [WorkEndTime], [AddressDetail], [Quantity], [PostDate], [Deadline], [Status]) VALUES (2, 2, 2, 3, N'Nhân viên Phục vụ Part-time Quận 1', N'Chào đón các bạn sinh viên năng động làm việc xoay ca linh hoạt tại cửa hàng The Coffee House Bến Nghé.', N'Giao tiếp tốt, thân thiện, ngoại hình sáng là điểm cộng. Chăm chỉ và trung thực.', CAST(3000000.00 AS Decimal(18, 2)), N'Part-time', CAST(N'2026-05-20T17:00:00.000' AS DateTime), CAST(N'2026-05-20T22:00:00.000' AS DateTime), N'141 Nguyễn Huệ, Quận 1', 3, CAST(N'2026-05-18T21:45:44.687' AS DateTime), CAST(N'2026-06-04T00:00:00.000' AS DateTime), N'Active')
+INSERT [dbo].[JobPosts] ([JobID], [RecruiterID], [CategoryID], [LocationID], [Title], [Description], [Requirement], [Salary], [WorkType], [WorkStartTime], [WorkEndTime], [AddressDetail], [Quantity], [PostDate], [Deadline], [Status]) VALUES (3, 1, 3, 1, N'Gia sư Lập trình C++ cho Học sinh Cấp 3', N'Dạy học trực tiếp tại Cầu Giấy cho học sinh thi học sinh giỏi lớp 11. Giáo án và phương pháp cụ thể sẽ trao đổi.', N'Sinh viên chuyên ngành CNTT, có điểm môn Lập trình xuất sắc. Có kinh nghiệm truyền đạt tốt.', CAST(5000000.00 AS Decimal(18, 2)), N'Part-time', CAST(N'2026-05-20T19:00:00.000' AS DateTime), CAST(N'2026-05-20T21:00:00.000' AS DateTime), N'Ngõ 165 Cầu Giấy, Hà Nội', 1, CAST(N'2026-05-19T21:45:44.687' AS DateTime), CAST(N'2026-06-09T00:00:00.000' AS DateTime), N'Active')
+INSERT [dbo].[JobPosts] ([JobID], [RecruiterID], [CategoryID], [LocationID], [Title], [Description], [Requirement], [Salary], [WorkType], [WorkStartTime], [WorkEndTime], [AddressDetail], [Quantity], [PostDate], [Deadline], [Status]) VALUES (4, 3, 2, 1, N'bưng bê', N'bưng bê sự kiện', N'có sức khỏe tốt', CAST(200000.00 AS Decimal(18, 2)), N'Part-time', CAST(N'2026-05-20T12:50:00.000' AS DateTime), CAST(N'2026-05-20T14:50:00.000' AS DateTime), N'100 duy dân, Cầu Giấy', 2, CAST(N'2026-05-20T21:50:18.793' AS DateTime), CAST(N'2026-05-21T00:00:00.000' AS DateTime), N'Active')
+INSERT [dbo].[JobPosts] ([JobID], [RecruiterID], [CategoryID], [LocationID], [Title], [Description], [Requirement], [Salary], [WorkType], [WorkStartTime], [WorkEndTime], [AddressDetail], [Quantity], [PostDate], [Deadline], [Status]) VALUES (5, 3, 7, 6, N'Thông cống', N'thông cống bị tắc', N'cần kĩ năng thông cống chuyên sâu', CAST(500000.00 AS Decimal(18, 2)), N'Part-time', CAST(N'2026-05-21T12:30:00.000' AS DateTime), CAST(N'2026-05-21T17:30:00.000' AS DateTime), N'Số Nhà 9, Thôn 1, Phú Hữu (dọc đường sân bóng Hoàng Gia)', 5, CAST(N'2026-05-21T10:23:38.207' AS DateTime), CAST(N'2026-06-20T00:00:00.000' AS DateTime), N'Active')
+INSERT [dbo].[JobPosts] ([JobID], [RecruiterID], [CategoryID], [LocationID], [Title], [Description], [Requirement], [Salary], [WorkType], [WorkStartTime], [WorkEndTime], [AddressDetail], [Quantity], [PostDate], [Deadline], [Status]) VALUES (6, 3, 4, 6, N'Sửa slide giúp nhóm 1 ', N'thiết kế slide', N'có kĩ năng thiết kế slide chuẩn đẹp đúng form yêu cầu', CAST(200000.00 AS Decimal(18, 2)), N'Part-time', CAST(N'2026-06-03T12:00:00.000' AS DateTime), CAST(N'2026-06-03T14:00:00.000' AS DateTime), N'Trường đại học FPT', 1, CAST(N'2026-06-03T20:30:34.070' AS DateTime), CAST(N'2026-06-05T00:00:00.000' AS DateTime), N'Active')
+INSERT [dbo].[JobPosts] ([JobID], [RecruiterID], [CategoryID], [LocationID], [Title], [Description], [Requirement], [Salary], [WorkType], [WorkStartTime], [WorkEndTime], [AddressDetail], [Quantity], [PostDate], [Deadline], [Status]) VALUES (7, 3, 7, 6, N'Học hộ', N'học hộ EXE201', N'Điểm danh là được', CAST(300000.00 AS Decimal(18, 2)), N'Part-time', CAST(N'2026-06-03T12:50:00.000' AS DateTime), CAST(N'2026-06-03T15:10:00.000' AS DateTime), N'Trường Đại Học FPT', 1, CAST(N'2026-06-03T20:36:17.643' AS DateTime), CAST(N'2026-06-04T00:00:00.000' AS DateTime), N'Active')
+SET IDENTITY_INSERT [dbo].[JobPosts] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Locations] ON 
+
+INSERT [dbo].[Locations] ([LocationID], [City], [District], [Ward]) VALUES (1, N'Hà Nội', N'Cầu Giấy', N'Dịch Vọng Hậu')
+INSERT [dbo].[Locations] ([LocationID], [City], [District], [Ward]) VALUES (2, N'Hà Nội', N'Thanh Xuân', N'Nhân Chính')
+INSERT [dbo].[Locations] ([LocationID], [City], [District], [Ward]) VALUES (3, N'TP. Hồ Chí Minh', N'Quận 1', N'Bến Nghé')
+INSERT [dbo].[Locations] ([LocationID], [City], [District], [Ward]) VALUES (4, N'TP. Hồ Chí Minh', N'Quận 7', N'Tân Phong')
+INSERT [dbo].[Locations] ([LocationID], [City], [District], [Ward]) VALUES (5, N'Đà Nẵng', N'Hải Châu', N'Hòa Thuận Tây')
+INSERT [dbo].[Locations] ([LocationID], [City], [District], [Ward]) VALUES (6, N'Thành phố Hà Nội', N'', N'Xã Hòa Lạc')
+SET IDENTITY_INSERT [dbo].[Locations] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Notifications] ON 
+
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (1, 2, N'Đăng ký thành công', N'Chào mừng bạn gia nhập StudentJobZone!', 0, CAST(N'2026-05-20T21:45:44.793' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (2, 6, N'Đăng ký thành công', N'Chào mừng Vu Minh Duc gia nhập StudentJobZone!', 0, CAST(N'2026-05-20T21:47:13.657' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (3, 7, N'Đăng ký thành công', N'Chào mừng Thượng Vũ gia nhập StudentJobZone!', 0, CAST(N'2026-05-20T22:09:02.007' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (4, 6, N'Tin tuyển dụng đã được duyệt', N'Tin tuyển dụng ''bưng bê'' của bạn đã được duyệt và đăng công khai trên hệ thống.', 0, CAST(N'2026-05-20T22:15:26.587' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (5, 6, N'Ứng tuyển mới', N'Sinh viên Nguyễn Văn Anh đã ứng tuyển vào công việc ''bưng bê''.', 0, CAST(N'2026-05-20T22:20:30.757' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (6, 2, N'Đơn ứng tuyển được chấp nhận', N'Chúc mừng! Đơn ứng tuyển của bạn cho công việc ''bưng bê'' đã được chấp nhận. Hãy liên hệ nhà tuyển dụng.', 0, CAST(N'2026-05-20T22:21:25.960' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (7, 2, N'Công việc đã hoàn thành', N'Nhà tuyển dụng đã đánh dấu hoàn thành công việc ''bưng bê''. Cảm ơn đóng góp của bạn!', 0, CAST(N'2026-05-20T22:21:31.437' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (8, 2, N'Đánh giá mới từ nhà tuyển dụng', N'Bạn nhận được đánh giá mới (5 sao) cho công việc ''bưng bê''.', 0, CAST(N'2026-05-20T22:21:57.460' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (9, 6, N'Đánh giá mới từ sinh viên', N'Sinh viên Vũ Minh Đức đã đánh giá 1 sao cho bạn trong công việc ''bưng bê''.', 0, CAST(N'2026-05-20T22:23:01.660' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (10, 2, N'Đánh giá mới từ nhà tuyển dụng', N'Bạn nhận được đánh giá mới (5 sao) cho công việc ''bưng bê''.', 0, CAST(N'2026-05-21T10:20:46.200' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (11, 6, N'Tin tuyển dụng đã được duyệt', N'Tin tuyển dụng ''Thông cống'' của bạn đã được duyệt và đăng công khai trên hệ thống.', 0, CAST(N'2026-05-21T10:23:51.220' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (12, 6, N'Ứng tuyển mới', N'Sinh viên Vũ Minh Đức đã ứng tuyển vào công việc ''Thông cống''.', 0, CAST(N'2026-05-21T14:11:28.857' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (13, 2, N'Đơn ứng tuyển được chấp nhận', N'Chúc mừng! Đơn ứng tuyển của bạn cho công việc ''Thông cống'' đã được chấp nhận. Hãy liên hệ nhà tuyển dụng.', 0, CAST(N'2026-05-21T14:12:16.087' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (14, 2, N'Công việc đã hoàn thành', N'Nhà tuyển dụng đã đánh dấu hoàn thành công việc ''Thông cống''. Cảm ơn đóng góp của bạn!', 0, CAST(N'2026-05-21T14:12:29.757' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (15, 1, N'[Hệ thống] hôm nay mệt, tạm thời bảo trì từ lúc 15h-20h', N'không truy cập được lúc 15h-20h hôm nay, vui lòng vào lại sau.', 0, CAST(N'2026-05-27T13:26:01.223' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (16, 2, N'[Hệ thống] hôm nay mệt, tạm thời bảo trì từ lúc 15h-20h', N'không truy cập được lúc 15h-20h hôm nay, vui lòng vào lại sau.', 0, CAST(N'2026-05-27T13:26:01.297' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (17, 3, N'[Hệ thống] hôm nay mệt, tạm thời bảo trì từ lúc 15h-20h', N'không truy cập được lúc 15h-20h hôm nay, vui lòng vào lại sau.', 0, CAST(N'2026-05-27T13:26:01.300' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (18, 4, N'[Hệ thống] hôm nay mệt, tạm thời bảo trì từ lúc 15h-20h', N'không truy cập được lúc 15h-20h hôm nay, vui lòng vào lại sau.', 0, CAST(N'2026-05-27T13:26:01.300' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (19, 5, N'[Hệ thống] hôm nay mệt, tạm thời bảo trì từ lúc 15h-20h', N'không truy cập được lúc 15h-20h hôm nay, vui lòng vào lại sau.', 0, CAST(N'2026-05-27T13:26:01.300' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (20, 6, N'[Hệ thống] hôm nay mệt, tạm thời bảo trì từ lúc 15h-20h', N'không truy cập được lúc 15h-20h hôm nay, vui lòng vào lại sau.', 0, CAST(N'2026-05-27T13:26:01.300' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (21, 7, N'[Hệ thống] hôm nay mệt, tạm thời bảo trì từ lúc 15h-20h', N'không truy cập được lúc 15h-20h hôm nay, vui lòng vào lại sau.', 0, CAST(N'2026-05-27T13:26:01.300' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (22, 8, N'[Hệ thống] hôm nay mệt, tạm thời bảo trì từ lúc 15h-20h', N'không truy cập được lúc 15h-20h hôm nay, vui lòng vào lại sau.', 0, CAST(N'2026-05-27T13:26:01.300' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (23, 6, N'Đánh giá mới từ sinh viên', N'Sinh viên Vũ Minh Đức đã đánh giá 5 sao cho bạn trong công việc ''bưng bê''.', 0, CAST(N'2026-05-31T10:14:14.797' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (24, 6, N'Đánh giá mới từ sinh viên', N'Sinh viên Vũ Minh Đức đã đánh giá 5 sao cho bạn trong công việc ''Thông cống''.', 0, CAST(N'2026-05-31T10:14:59.683' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (25, 6, N'Tin tuyển dụng đã được duyệt', N'Tin tuyển dụng ''Sửa slide giúp nhóm 1 '' của bạn đã được duyệt và đăng công khai trên hệ thống.', 0, CAST(N'2026-06-03T20:30:47.930' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (26, 6, N'Ứng tuyển mới', N'Sinh viên Vũ Minh Đức đã ứng tuyển vào công việc ''Sửa slide giúp nhóm 1 ''.', 0, CAST(N'2026-06-03T20:31:30.793' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (27, 2, N'Đơn ứng tuyển được chấp nhận', N'Chúc mừng! Đơn ứng tuyển của bạn cho công việc ''Sửa slide giúp nhóm 1 '' đã được chấp nhận. Hãy liên hệ nhà tuyển dụng.', 0, CAST(N'2026-06-03T20:31:50.813' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (28, 2, N'Công việc đã hoàn thành', N'Nhà tuyển dụng đã đánh dấu hoàn thành công việc ''Sửa slide giúp nhóm 1 ''. Cảm ơn đóng góp của bạn!', 0, CAST(N'2026-06-03T20:31:59.660' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (29, 2, N'Đánh giá mới từ nhà tuyển dụng', N'Bạn nhận được đánh giá mới (5 sao) cho công việc ''Sửa slide giúp nhóm 1 ''.', 0, CAST(N'2026-06-03T20:32:07.410' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (30, 6, N'Tin tuyển dụng đã được duyệt', N'Tin tuyển dụng ''Học hộ'' của bạn đã được duyệt và đăng công khai trên hệ thống.', 0, CAST(N'2026-06-03T20:36:30.207' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (31, 6, N'Ứng tuyển mới', N'Sinh viên Vũ Minh Đức đã ứng tuyển vào công việc ''Học hộ''.', 0, CAST(N'2026-06-03T20:37:44.647' AS DateTime))
+INSERT [dbo].[Notifications] ([NotificationID], [UserID], [Title], [Content], [IsRead], [CreatedAt]) VALUES (32, 2, N'Đơn ứng tuyển được chấp nhận', N'Chúc mừng! Đơn ứng tuyển của bạn cho công việc ''Học hộ'' đã được chấp nhận. Hãy liên hệ nhà tuyển dụng.', 0, CAST(N'2026-06-03T20:38:20.427' AS DateTime))
+SET IDENTITY_INSERT [dbo].[Notifications] OFF
+GO
+SET IDENTITY_INSERT [dbo].[RecruiterProfiles] ON 
+
+INSERT [dbo].[RecruiterProfiles] ([RecruiterID], [UserID], [CompanyName], [CompanyDescription], [Address], [FacebookLink], [ZaloPhone], [Website]) VALUES (1, 4, N'FPT Software', N'Tập đoàn công nghệ hàng đầu Việt Nam cung cấp các dịch vụ gia công và phát triển phần mềm toàn cầu.', N'Khu Công nghệ cao Hòa Lạc, Hà Nội', N'https://facebook.com/fptsoftware', N'0327160365', N'https://fpt-software.com')
+INSERT [dbo].[RecruiterProfiles] ([RecruiterID], [UserID], [CompanyName], [CompanyDescription], [Address], [FacebookLink], [ZaloPhone], [Website]) VALUES (2, 5, N'The Coffee House', N'Chuỗi cửa hàng cà phê hiện đại, không gian làm việc năng động và kết nối dành cho các bạn trẻ.', N'223 Võ Văn Tần, Quận 3, TP. HCM', N'https://facebook.com/thecoffeehouse', N'0945678901', N'https://thecoffeehouse.com')
+INSERT [dbo].[RecruiterProfiles] ([RecruiterID], [UserID], [CompanyName], [CompanyDescription], [Address], [FacebookLink], [ZaloPhone], [Website]) VALUES (3, 6, N'FPT Software', NULL, N'Hòa Lạc - Xã Hòa Lạc - Thành phố Hà Nội', NULL, N'0327160365', NULL)
+SET IDENTITY_INSERT [dbo].[RecruiterProfiles] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Reports] ON 
+
+INSERT [dbo].[Reports] ([ReportID], [ReporterID], [ReportedUserID], [Reason], [Status], [CreatedAt]) VALUES (1, 2, 6, N'[Báo cáo tin: bưng bê] - Quỵt Lương', N'Resolved', CAST(N'2026-05-20T22:25:02.360' AS DateTime))
+INSERT [dbo].[Reports] ([ReportID], [ReporterID], [ReportedUserID], [Reason], [Status], [CreatedAt]) VALUES (2, 2, 6, N'[Báo cáo tin: Học hộ] - hành vi vi phạm pháp luật', N'Pending', CAST(N'2026-06-03T20:37:32.523' AS DateTime))
+SET IDENTITY_INSERT [dbo].[Reports] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Reviews] ON 
+
+INSERT [dbo].[Reviews] ([ReviewID], [JobID], [ReviewerID], [TargetUserID], [Rating], [Comment], [ReviewType], [ReviewDate]) VALUES (1, 1, 2, 4, 5, N'Môi trường thực tập chuyên nghiệp, các anh chị hỗ trợ nhiệt tình.', N'ToRecruiter', CAST(N'2026-05-10T21:45:44.783' AS DateTime))
+INSERT [dbo].[Reviews] ([ReviewID], [JobID], [ReviewerID], [TargetUserID], [Rating], [Comment], [ReviewType], [ReviewDate]) VALUES (2, 4, 6, 2, 5, N'very good', N'ToStudent', CAST(N'2026-05-20T22:21:57.400' AS DateTime))
+INSERT [dbo].[Reviews] ([ReviewID], [JobID], [ReviewerID], [TargetUserID], [Rating], [Comment], [ReviewType], [ReviewDate]) VALUES (3, 4, 2, 6, 1, N'tệ', N'ToRecruiter', CAST(N'2026-05-20T22:23:01.660' AS DateTime))
+INSERT [dbo].[Reviews] ([ReviewID], [JobID], [ReviewerID], [TargetUserID], [Rating], [Comment], [ReviewType], [ReviewDate]) VALUES (4, 4, 6, 2, 5, N'rất tốt', N'ToStudent', CAST(N'2026-05-21T10:20:46.087' AS DateTime))
+INSERT [dbo].[Reviews] ([ReviewID], [JobID], [ReviewerID], [TargetUserID], [Rating], [Comment], [ReviewType], [ReviewDate]) VALUES (5, 4, 2, 6, 5, N'tuyệt vời
+', N'ToRecruiter', CAST(N'2026-05-31T10:14:14.727' AS DateTime))
+INSERT [dbo].[Reviews] ([ReviewID], [JobID], [ReviewerID], [TargetUserID], [Rating], [Comment], [ReviewType], [ReviewDate]) VALUES (6, 5, 2, 6, 5, N'rất thơm ngon', N'ToRecruiter', CAST(N'2026-05-31T10:14:59.683' AS DateTime))
+INSERT [dbo].[Reviews] ([ReviewID], [JobID], [ReviewerID], [TargetUserID], [Rating], [Comment], [ReviewType], [ReviewDate]) VALUES (7, 6, 6, 2, 5, N'rất tốt', N'ToStudent', CAST(N'2026-06-03T20:32:07.403' AS DateTime))
+SET IDENTITY_INSERT [dbo].[Reviews] OFF
+GO
+SET IDENTITY_INSERT [dbo].[SavedJobs] ON 
+
+INSERT [dbo].[SavedJobs] ([SavedID], [StudentID], [JobID], [SavedDate]) VALUES (1, 1, 2, CAST(N'2026-05-20T21:45:44.773' AS DateTime))
+SET IDENTITY_INSERT [dbo].[SavedJobs] OFF
+GO
+SET IDENTITY_INSERT [dbo].[StudentProfiles] ON 
+
+INSERT [dbo].[StudentProfiles] ([StudentID], [UserID], [University], [Major], [Skills], [Experience], [CVFile]) VALUES (1, 2, N'Đại học FPT', N'Software Engineering', N'khỏe,cao,to,trắng,không hôi', N'Lập trình viên thực tập tại VNPT media (3 tháng)', N'/cvs/cv_1.pdf')
+INSERT [dbo].[StudentProfiles] ([StudentID], [UserID], [University], [Major], [Skills], [Experience], [CVFile]) VALUES (2, 3, N'Đại học Bách Khoa Hà Nội', N'Marketing & Design', N'Photoshop, Figma, Copywriting, Social Media', N'Quản trị viên Fanpage CLB trường (1 năm)', N'/cvs/cv_tran_thi_binh.pdf')
+INSERT [dbo].[StudentProfiles] ([StudentID], [UserID], [University], [Major], [Skills], [Experience], [CVFile]) VALUES (3, 7, N'Đại Học Tài Nguyên và Môi Trường', N'KTPM', NULL, NULL, NULL)
+SET IDENTITY_INSERT [dbo].[StudentProfiles] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users] ON 
+
+INSERT [dbo].[Users] ([UserID], [FullName], [Email], [PasswordHash], [Phone], [Avatar], [Role], [Status], [CreatedAt]) VALUES (1, N'System Administrator', N'admin@jobzone.com', N'PrP+ZrMeO00Q+nC1ytSccRIpSvauTkdqHEBRVdRaoSE=', N'0987654321', N'/images/avatars/admin.png', N'Admin', N'Active', CAST(N'2026-05-20T21:45:44.443' AS DateTime))
+INSERT [dbo].[Users] ([UserID], [FullName], [Email], [PasswordHash], [Phone], [Avatar], [Role], [Status], [CreatedAt]) VALUES (2, N'Vũ Minh Đức', N'student1@fpt.edu.vn', N'yyQzBz7bJcp38ERdzb1+fFaBlu7xzVTacijd0ickDi4=', N'0327160365', N'/images/avatars/avatar_2.jpg', N'Student', N'Active', CAST(N'2026-05-20T21:45:44.467' AS DateTime))
+INSERT [dbo].[Users] ([UserID], [FullName], [Email], [PasswordHash], [Phone], [Avatar], [Role], [Status], [CreatedAt]) VALUES (3, N'Trần Thị Bình', N'student2@hust.edu.vn', N'yyQzBz7bJcp38ERdzb1+fFaBlu7xzVTacijd0ickDi4=', N'0923456789', N'/images/avatars/s2.png', N'Student', N'Active', CAST(N'2026-05-20T21:45:44.467' AS DateTime))
+INSERT [dbo].[Users] ([UserID], [FullName], [Email], [PasswordHash], [Phone], [Avatar], [Role], [Status], [CreatedAt]) VALUES (4, N'Vũ Minh Đức', N'recruiter1@fpt.com', N'QmUs0ffUorCnpmvDdDBSvp/hE5uarcnXEd8rSoS1Qrc=', N'0327160365', N'/images/logos/logo_4.jpg', N'Recruiter', N'Active', CAST(N'2026-05-20T21:45:44.537' AS DateTime))
+INSERT [dbo].[Users] ([UserID], [FullName], [Email], [PasswordHash], [Phone], [Avatar], [Role], [Status], [CreatedAt]) VALUES (5, N'Lê Hoàng Yến', N'recruiter2@coffeehouse.com', N'QmUs0ffUorCnpmvDdDBSvp/hE5uarcnXEd8rSoS1Qrc=', N'0945678901', N'/images/avatars/r2.png', N'Recruiter', N'Active', CAST(N'2026-05-20T21:45:44.537' AS DateTime))
+INSERT [dbo].[Users] ([UserID], [FullName], [Email], [PasswordHash], [Phone], [Avatar], [Role], [Status], [CreatedAt]) VALUES (6, N'Vu Minh Duc', N'ducvmhe186253@fpt.edu.vn', N'jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=', N'0327160365', N'/images/logos/logo_6.jpg', N'Recruiter', N'Active', CAST(N'2026-05-20T21:47:13.593' AS DateTime))
+INSERT [dbo].[Users] ([UserID], [FullName], [Email], [PasswordHash], [Phone], [Avatar], [Role], [Status], [CreatedAt]) VALUES (7, N'Thượng Vũ', N'binhminhvnt114@gmail.com', N'jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=', N'0988664185', NULL, N'Student', N'Active', CAST(N'2026-05-20T22:09:01.687' AS DateTime))
+INSERT [dbo].[Users] ([UserID], [FullName], [Email], [PasswordHash], [Phone], [Avatar], [Role], [Status], [CreatedAt]) VALUES (8, N'Admin B', N'adminb@jobzone.com', N'PrP+ZrMeO00Q+nC1ytSccRIpSvauTkdqHEBRVdRaoSE=', N'0987654322', N'/images/avatars/admin.png', N'Admin', N'Active', CAST(N'2026-05-20T22:12:33.243' AS DateTime))
+SET IDENTITY_INSERT [dbo].[Users] OFF
+GO
+/****** Object:  Index [UQ__Recruite__1788CCADF6EF8A1E]    Script Date: 6/7/2026 7:35:48 PM ******/
+ALTER TABLE [dbo].[RecruiterProfiles] ADD UNIQUE NONCLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [UQ__StudentP__1788CCAD68C395E0]    Script Date: 6/7/2026 7:35:48 PM ******/
+ALTER TABLE [dbo].[StudentProfiles] ADD UNIQUE NONCLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ__Users__A9D105346D62F5DB]    Script Date: 6/7/2026 7:35:48 PM ******/
+ALTER TABLE [dbo].[Users] ADD UNIQUE NONCLUSTERED 
+(
+	[Email] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Applications] ADD  DEFAULT (getdate()) FOR [ApplyDate]
+GO
+ALTER TABLE [dbo].[Applications] ADD  DEFAULT ('Pending') FOR [Status]
+GO
+ALTER TABLE [dbo].[JobPosts] ADD  DEFAULT ((1)) FOR [Quantity]
+GO
+ALTER TABLE [dbo].[JobPosts] ADD  DEFAULT (getdate()) FOR [PostDate]
+GO
+ALTER TABLE [dbo].[JobPosts] ADD  DEFAULT ('Pending') FOR [Status]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT ((0)) FOR [IsRead]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Reports] ADD  DEFAULT ('Pending') FOR [Status]
+GO
+ALTER TABLE [dbo].[Reports] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT (getdate()) FOR [ReviewDate]
+GO
+ALTER TABLE [dbo].[SavedJobs] ADD  DEFAULT (getdate()) FOR [SavedDate]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ('Active') FOR [Status]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Applications]  WITH CHECK ADD FOREIGN KEY([JobID])
+REFERENCES [dbo].[JobPosts] ([JobID])
+GO
+ALTER TABLE [dbo].[Applications]  WITH CHECK ADD FOREIGN KEY([StudentID])
+REFERENCES [dbo].[StudentProfiles] ([StudentID])
+GO
+ALTER TABLE [dbo].[JobPosts]  WITH CHECK ADD FOREIGN KEY([CategoryID])
+REFERENCES [dbo].[JobCategories] ([CategoryID])
+GO
+ALTER TABLE [dbo].[JobPosts]  WITH CHECK ADD FOREIGN KEY([LocationID])
+REFERENCES [dbo].[Locations] ([LocationID])
+GO
+ALTER TABLE [dbo].[JobPosts]  WITH CHECK ADD FOREIGN KEY([RecruiterID])
+REFERENCES [dbo].[RecruiterProfiles] ([RecruiterID])
+GO
+ALTER TABLE [dbo].[Notifications]  WITH CHECK ADD FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[RecruiterProfiles]  WITH CHECK ADD FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reports]  WITH CHECK ADD FOREIGN KEY([ReporterID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reports]  WITH CHECK ADD FOREIGN KEY([ReportedUserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD FOREIGN KEY([JobID])
+REFERENCES [dbo].[JobPosts] ([JobID])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD FOREIGN KEY([ReviewerID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD FOREIGN KEY([TargetUserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[SavedJobs]  WITH CHECK ADD FOREIGN KEY([JobID])
+REFERENCES [dbo].[JobPosts] ([JobID])
+GO
+ALTER TABLE [dbo].[SavedJobs]  WITH CHECK ADD FOREIGN KEY([StudentID])
+REFERENCES [dbo].[StudentProfiles] ([StudentID])
+GO
+ALTER TABLE [dbo].[StudentProfiles]  WITH CHECK ADD FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD CHECK  (([Rating]>=(1) AND [Rating]<=(5)))
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD CHECK  (([Role]='Admin' OR [Role]='Recruiter' OR [Role]='Student'))
+GO
+USE [master]
+GO
+ALTER DATABASE [StudentJobZone] SET  READ_WRITE 
+GO

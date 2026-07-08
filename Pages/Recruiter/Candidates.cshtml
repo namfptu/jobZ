@@ -1,0 +1,190 @@
+@page
+@model JobGenZZ.Pages.Recruiter.CandidatesModel
+@{
+    ViewData["Title"] = "Quản Lý Ứng Viên";
+    var successMsg = TempData["SuccessMessage"] as string;
+}
+
+<div class="container mt-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><span class="gradient-text"><i class="bi bi-people-fill me-2"></i> Quản Lý Ứng Viên</span></h2>
+            <p class="text-secondary mb-0">Xem danh sách sinh viên ứng tuyển, xử lý hồ sơ và đánh giá hiệu quả công việc.</p>
+        </div>
+
+        <!-- Filter Dropdown -->
+        <div style="min-width: 250px;">
+            <form method="get" id="filterForm">
+                <select name="jobId" class="form-select form-select-custom" onchange="this.form.submit()">
+                    <option value="">-- Tất cả tin tuyển dụng --</option>
+                    @foreach (var job in Model.RecruiterJobs)
+                    {
+                        <!option value="@job.JobId" @(Model.CurrentJobId == job.JobId ? "selected" : "")>@job.Title</!option>
+                    }
+                </select>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Success -->
+    @if (!string.IsNullOrEmpty(successMsg))
+    {
+        <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 rounded-3 p-3 mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i> @successMsg
+        </div>
+    }
+
+    <!-- Applications List -->
+    @if (Model.Applications.Count == 0)
+    {
+        <div class="card-custom text-center py-5">
+            <i class="bi bi-person-x fs-1 text-secondary"></i>
+            <h5 class="mt-3 text-secondary">Không có ứng viên nào ứng tuyển</h5>
+            <p class="text-muted small">Các hồ sơ ứng tuyển của sinh viên sẽ xuất hiện tại đây khi tin tuyển dụng của bạn được duyệt và hiển thị.</p>
+            <a asp-page="/Recruiter/ManageJobs" class="btn btn-outline-custom mt-2">Quản Lý Tin Tuyển Dụng</a>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-4">
+            @foreach (var app in Model.Applications)
+            {
+                var student = app.Student;
+                var user = student?.User;
+                <div class="card-custom">
+                    <div class="row g-3 align-items-start">
+                        <!-- Left Info Column -->
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="profile-avatar-container" style="width: 60px; height: 60px;">
+                                    <img src="@(string.IsNullOrEmpty(user?.Avatar) ? "/images/default-avatar.png" : user.Avatar)" 
+                                         onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=@(user?.FullName ?? "Student")'" 
+                                         class="profile-avatar" alt="Avatar" />
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold mb-1 text-light">
+                                        @user?.FullName
+                                        @if(user?.PremiumPackageId > 0)
+                                        {
+                                            <span class="badge bg-warning text-dark ms-2" style="font-size: 0.75rem; vertical-align: middle;"><i class="bi bi-gem"></i> Premium</span>
+                                        }
+                                    </h4>
+                                    <p class="text-secondary small mb-1"><i class="bi bi-mortarboard"></i> Trường: @student?.University | Chuyên ngành: @student?.Major</p>
+                                    <div class="d-flex flex-wrap gap-3 text-secondary small">
+                                        <span><i class="bi bi-envelope"></i> @user?.Email</span>
+                                        <span><i class="bi bi-telephone"></i> @user?.Phone</span>
+                                        <span><i class="bi bi-briefcase"></i> Ứng tuyển: <strong class="text-info">@app.Job?.Title</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Student Experience and Message -->
+                            <div class="mt-3 p-3 bg-dark bg-opacity-25 rounded-3 border border-secondary border-opacity-30">
+                                <div>
+                                    <span class="text-secondary small d-block fw-bold">Lời nhắn ứng tuyển:</span>
+                                    <p class="text-light small mb-2">"@app.Message"</p>
+                                </div>
+                                <div class="border-top border-secondary border-opacity-20 pt-2">
+                                    <span class="text-secondary small d-block fw-bold">Kỹ năng:</span>
+                                    <p class="text-light small mb-0">@student?.Skills</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Status / Action Column -->
+                        <div class="col-md-4 text-md-end">
+                            <span class="badge-custom @(app.Status switch {
+                                "Pending" => "badge-pending",
+                                "Accepted" => "badge-accepted",
+                                "Rejected" => "badge-rejected",
+                                "Completed" => "badge-completed",
+                                _ => "badge-pending"
+                            }) fs-6 px-3 py-1.5 mb-3 d-inline-block">
+                                @(app.Status switch {
+                                    "Pending" => "Chờ xử lý",
+                                    "Accepted" => "Đã nhận",
+                                    "Rejected" => "Đã từ chối",
+                                    "Completed" => "Đã hoàn thành",
+                                    _ => app.Status
+                                })
+                            </span>
+
+                            <div class="d-flex flex-column align-items-md-end gap-2 mt-2">
+                                <a href="@app.Cvfile" target="_blank" class="btn btn-outline-custom w-100 btn-sm text-info border-info border-opacity-20">
+                                    <i class="bi bi-file-earmark-pdf"></i> Xem CV Ứng Viên
+                                </a>
+
+                                @if (!string.IsNullOrEmpty(app.PortfolioFile))
+                                {
+                                    <a href="@app.PortfolioFile" target="_blank" class="btn btn-outline-custom w-100 btn-sm text-success border-success border-opacity-20">
+                                        <i class="bi bi-briefcase"></i> Xem Portfolio
+                                    </a>
+                                }
+
+                                @if (app.Status == "Pending")
+                                {
+                                    <div class="row g-2 w-100">
+                                        <div class="col-6">
+                                            <form method="post" asp-page-handler="Accept" asp-route-id="@app.ApplicationId" asp-route-jobId="@Model.CurrentJobId">
+                                                <button type="submit" class="btn btn-success w-100 btn-sm"><i class="bi bi-check2"></i> Nhận</button>
+                                            </form>
+                                        </div>
+                                        <div class="col-6">
+                                            <form method="post" asp-page-handler="Reject" asp-route-id="@app.ApplicationId" asp-route-jobId="@Model.CurrentJobId">
+                                                <button type="submit" class="btn btn-danger w-100 btn-sm"><i class="bi bi-x"></i> Từ Chối</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                }
+                                else if (app.Status == "Accepted")
+                                {
+                                    <form method="post" asp-page-handler="Complete" asp-route-id="@app.ApplicationId" asp-route-jobId="@Model.CurrentJobId" class="w-100">
+                                        <button type="submit" class="btn btn-gradient w-100 btn-sm"><i class="bi bi-check-circle"></i> Hoàn Thành Công Việc</button>
+                                    </form>
+                                }
+                                else if (app.Status == "Completed")
+                                {
+                                    <button class="btn btn-outline-custom w-100 btn-sm text-warning border-warning border-opacity-20" type="button" data-bs-toggle="collapse" data-bs-target="#reviewForm-@app.ApplicationId" aria-expanded="false" aria-controls="reviewForm-@app.ApplicationId">
+                                        <i class="bi bi-star"></i> Đánh Giá Sinh Viên
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible Review Form -->
+                    <div class="collapse mt-3" id="reviewForm-@app.ApplicationId">
+                        <div class="p-3 bg-dark bg-opacity-40 border border-secondary rounded-3">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-pencil-square text-warning me-1"></i> Viết nhận xét về sinh viên @user?.FullName</h6>
+                            
+                            <form method="post" asp-page-handler="Review" asp-route-id="@app.ApplicationId" asp-route-jobId="@Model.CurrentJobId">
+                                <div class="row g-3 align-items-center mb-3">
+                                    <div class="col-auto">
+                                        <label class="form-label text-secondary mb-0">Đánh giá sao:</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select name="rating" class="form-select form-select-custom py-1" style="width: 150px;">
+                                            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                                            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                                            <option value="3">⭐⭐⭐ (3/5)</option>
+                                            <option value="2">⭐⭐ (2/5)</option>
+                                            <option value="1">⭐ (1/5)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-secondary small">Nhận xét chi tiết (thái độ, chất lượng công việc...)</label>
+                                    <textarea name="comment" class="form-control form-control-custom" rows="3" placeholder="Nhập nhận xét..." required></textarea>
+                                </div>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button class="btn btn-outline-custom btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#reviewForm-@app.ApplicationId">Đóng</button>
+                                    <button type="submit" class="btn btn-gradient btn-sm">Gửi Nhận Xét</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

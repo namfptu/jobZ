@@ -1,0 +1,49 @@
+@page
+@model JobGenZZ.Pages.Premium.SuccessModel
+@{
+    ViewData["Title"] = "Gửi yêu cầu thành công";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow border-0 text-center">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-clock-history text-warning" style="font-size: 5rem;"></i>
+                    </div>
+                    <h2 class="card-title mb-3 fw-bold">Yêu cầu đã được gửi</h2>
+                    <p class="text-muted mb-4">Cảm ơn bạn đã đăng ký <strong class="text-dark">JobZ Premium</strong>. Yêu cầu của bạn đang được chờ xử lý.</p>
+                    
+                    <div class="alert alert-info border-info border-opacity-25 text-start" role="alert">
+                        <i class="bi bi-info-circle-fill me-2"></i> Quản trị viên sẽ kiểm tra giao dịch chuyển khoản và kích hoạt gói Premium cho bạn trong thời gian sớm nhất.
+                    </div>
+                    
+                    <div class="text-start bg-light p-4 rounded mb-4 border">
+                        <div class="row mb-3">
+                            <div class="col-5 text-muted">Nội dung CK:</div>
+                            <div class="col-7 fw-bold text-danger">@Model.OrderId</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-5 text-muted">Thời gian GD:</div>
+                            <div class="col-7 fw-bold">@Model.PaymentTime</div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-5 text-muted">Gói đã chọn:</div>
+                            <div class="col-7 fw-bold text-primary">@Model.PackageName</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-5 text-muted">Trạng thái:</div>
+                            <div class="col-7 fw-bold text-warning">Chờ duyệt</div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a asp-page="/Index" class="btn btn-gradient text-white fw-bold py-2 fs-5">Về trang chủ</a>
+                        <a asp-page="/Student/Profile" class="btn btn-outline-secondary py-2 mt-2">Đến trang hồ sơ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

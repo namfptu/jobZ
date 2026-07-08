@@ -1,0 +1,91 @@
+@page
+@model JobGenZZ.Pages.Admin.PremiumOrdersModel
+@{
+    ViewData["Title"] = "Duyệt Giao Dịch Premium";
+    var successMsg = TempData["SuccessMessage"] as string;
+}
+
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="h3 mb-0 text-gray-800 fw-bold"><i class="bi bi-wallet2 me-2 text-primary"></i>Quản lý Giao dịch Premium</h2>
+            <p class="text-muted mt-1">Duyệt các yêu cầu mua gói Premium qua chuyển khoản ngân hàng.</p>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(successMsg))
+    {
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @successMsg
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white border-0 py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Danh sách giao dịch</h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Mã CK (Order Code)</th>
+                            <th>Người dùng</th>
+                            <th>Gói đăng ký</th>
+                            <th>Số tiền</th>
+                            <th>Ngày tạo</th>
+                            <th>Trạng thái</th>
+                            <th class="text-end pe-4">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Orders.Any())
+                        {
+                            <tr><td colspan="7" class="text-center py-4 text-muted">Không có dữ liệu giao dịch</td></tr>
+                        }
+                        @foreach (var order in Model.Orders)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-danger">@order.OrderCode</td>
+                                <td>
+                                    <div>@order.User?.FullName</div>
+                                    <small class="text-muted">@order.User?.Email</small>
+                                </td>
+                                <td>
+                                    @(order.PackageId == 1 ? "Gói 1 Tháng" : order.PackageId == 3 ? "Gói 6 Tháng" : "Gói 3 Tháng")
+                                </td>
+                                <td class="fw-bold">@order.Amount.ToString("N0") đ</td>
+                                <td>@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>
+                                    @if(order.Status == "Pending") {
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-clock"></i> Chờ duyệt</span>
+                                    } else if (order.Status == "Approved") {
+                                        <span class="badge bg-success"><i class="bi bi-check-circle"></i> Đã duyệt</span>
+                                    } else {
+                                        <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Đã từ chối</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    @if (order.Status == "Pending")
+                                    {
+                                        <form method="post" class="d-inline">
+                                            <button type="submit" asp-page-handler="Approve" asp-route-id="@order.Id" class="btn btn-sm btn-success me-1" title="Duyệt">
+                                                <i class="bi bi-check-lg"></i> Duyệt
+                                            </button>
+                                        </form>
+                                        <form method="post" class="d-inline">
+                                            <button type="submit" asp-page-handler="Reject" asp-route-id="@order.Id" class="btn btn-sm btn-outline-danger" title="Từ chối" onclick="return confirm('Bạn có chắc chắn từ chối giao dịch này không?');">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

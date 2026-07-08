@@ -1,0 +1,394 @@
+@page
+@model JobGenZZ.Pages.IndexModel
+@{
+    ViewData["Title"] = "Trang Chủ - Tìm Kiếm Việc Làm Sinh Viên";
+}
+
+<!-- Hero Section -->
+<div class="hero-section mb-5 shadow-sm">
+    <!-- Sparkle Stars Decoration -->
+    <span class="sparkle-star">✦</span>
+    <span class="sparkle-star">✦</span>
+    <span class="sparkle-star">✦</span>
+    <div class="row align-items-center h-100 position-relative">
+        <div class="col-lg-6 position-relative" style="z-index: 10;">
+            <div class="mb-2 d-flex align-items-center gap-2 bg-white rounded-pill px-3 py-2 d-inline-flex shadow-sm">
+                <div class="bg-primary text-white p-2 rounded-circle d-inline-flex" style="background: var(--accent-gradient) !important;">
+                    <i class="bi bi-briefcase-fill fs-6"></i>
+                </div>
+                <div>
+                    <h5 class="mb-0 fw-bold text-primary" style="line-height: 1.2;">JobZ</h5>
+                    <span class="fs-7 text-secondary" style="font-size: 0.75rem;">For Students</span>
+                </div>
+            </div>
+            <h1 class="hero-title mt-4" style="font-size: 4rem;">Tìm việc <span class="highlight">JobZ</span></h1>
+            <h3 class="hero-subtitle fw-bold text-primary mb-4" style="font-size: 1.6rem;">Việc làm tốt cho cộng đồng sinh viên</h3>
+            
+            <div class="mt-2">
+                <form method="get" class="search-bar-hero" style="max-width: 450px; padding: 0.5rem 0.5rem 0.5rem 1rem; position: relative; z-index: 15;">
+                    <i class="bi bi-search text-muted ms-1 fs-5"></i>
+                    <input asp-for="SearchTerm" placeholder="Tìm kiếm việc làm mong muốn..." style="width: 100%; font-size: 1.05rem;" />
+                    <button type="submit" class="btn btn-gradient px-4 py-2 m-0 ms-2" style="border-radius: var(--radius-sm);">Tìm Kiếm</button>
+                    <!-- Keep other filters as hidden to persist them if user searches from hero -->
+                    <input type="hidden" asp-for="SelectedCategoryId" />
+                    <input type="hidden" asp-for="SelectedProvince" id="heroProvinceHidden" />
+                    <input type="hidden" asp-for="SelectedWard" id="heroWardHidden" />
+                    <input type="hidden" asp-for="SelectedWorkType" />
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block h-100 position-static">
+            <img src="~/images/robot-hero.png" alt="Robot Hero" class="hero-character" asp-append-version="true" />
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mb-5">
+    <div class="col">
+        <div class="stat-widget h-100 d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="mb-0 fw-bold">@Model.StatTotalJobs</h3>
+                <span class="text-secondary" style="font-size: 0.8rem;">Công việc tuyển dụng</span>
+            </div>
+            <i class="bi bi-briefcase stat-icon text-info fs-3"></i>
+        </div>
+    </div>
+    <div class="col">
+        <div class="stat-widget h-100 d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="mb-0 fw-bold">@Model.StatTotalStudents</h3>
+                <span class="text-secondary" style="font-size: 0.8rem;">Sinh viên hoạt động</span>
+            </div>
+            <i class="bi bi-people stat-icon text-purple fs-3"></i>
+        </div>
+    </div>
+    <div class="col">
+        <div class="stat-widget h-100 d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="mb-0 fw-bold">@Model.StatTotalRecruiters</h3>
+                <span class="text-secondary" style="font-size: 0.8rem;">Doanh nghiệp/Cửa hàng</span>
+            </div>
+            <i class="bi bi-building stat-icon text-cyan fs-3"></i>
+        </div>
+    </div>
+    <div class="col">
+        <div class="stat-widget h-100 d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="mb-0 fw-bold">@Model.StatTotalApplications</h3>
+                <span class="text-secondary" style="font-size: 0.8rem;">Ứng tuyển thành công</span>
+            </div>
+            <i class="bi bi-check2-all stat-icon text-success fs-3"></i>
+        </div>
+    </div>
+    <div class="col">
+        <div class="stat-widget h-100 d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(52, 211, 153, 0.1) 100%); border-color: rgba(16, 185, 129, 0.2);">
+            <div>
+                <h3 class="mb-0 fw-bold text-success">@Model.StatCompletedJobs</h3>
+                <span class="text-secondary" style="font-size: 0.8rem;">Công việc đã hoàn thành</span>
+            </div>
+            <i class="bi bi-award-fill stat-icon text-success fs-3"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold"><span class="gradient-text"><i class="bi bi-bar-chart-fill me-2"></i>Thống Kê Tuyển Dụng</span></h4>
+            <div class="btn-group btn-group-neon" role="group">
+                <button type="button" class="btn active" onclick="updateIndexCharts('day', this)">Theo Ngày</button>
+                <button type="button" class="btn" onclick="updateIndexCharts('week', this)">Theo Tuần</button>
+                <button type="button" class="btn" onclick="updateIndexCharts('month', this)">Theo Tháng</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="chart-container-glass h-100">
+            <div class="sparkle-bg-element" style="top: 10%; left: 20%;"></div>
+            <div class="sparkle-bg-element" style="bottom: 10%; right: 20%; animation-delay: 2s;"></div>
+            <h5 class="chart-title-glow text-center position-relative z-1"><i class="bi bi-briefcase me-2"></i>Việc Làm Đăng Mới</h5>
+            <div style="position: relative; height: 320px; width: 100%; z-index: 1;">
+                <canvas id="jobsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="chart-container-glass h-100">
+            <div class="sparkle-bg-element" style="top: 20%; right: 10%;"></div>
+            <div class="sparkle-bg-element" style="bottom: 20%; left: 10%; animation-delay: 1s;"></div>
+            <h5 class="chart-title-glow text-center position-relative z-1"><i class="bi bi-person-check me-2"></i>Lượt Ứng Tuyển Thành Công</h5>
+            <div style="position: relative; height: 320px; width: 100%; z-index: 1;">
+                <canvas id="appsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Section: Jobs Grid -->
+<div class="row">
+    <!-- Filter Sidebar (Quick links) -->
+    <div class="col-lg-3 mb-4">
+        <div class="card-custom">
+            <h5 class="fw-bold mb-3"><i class="bi bi-funnel-fill me-1 text-purple"></i> Lọc Nhanh</h5>
+            <hr class="border-secondary">
+            
+            <form method="get">
+                <!-- Keep search term if present -->
+                <input type="hidden" asp-for="SearchTerm" />
+                
+                <div class="mb-3">
+                    <label class="form-label text-secondary small fw-bold text-uppercase">Ngành nghề</label>
+                    <select asp-for="SelectedCategoryId" class="form-select form-select-custom" onchange="this.form.submit()">
+                        <option value="">Tất cả ngành nghề</option>
+                        @foreach (var cat in Model.Categories)
+                        {
+                            <option value="@cat.CategoryId">@cat.CategoryName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-secondary small fw-bold text-uppercase">Tỉnh/Thành</label>
+                    <select id="provinceSelect" class="form-select form-select-custom" onchange="document.getElementById('provinceHidden').value = this.value; this.form.submit()">
+                        <option value="">Tất cả tỉnh/thành</option>
+                    </select>
+                    <input type="hidden" asp-for="SelectedProvince" id="provinceHidden" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-secondary small fw-bold text-uppercase">Phường/Xã</label>
+                    <select id="wardSelect" class="form-select form-select-custom" onchange="document.getElementById('wardHidden').value = this.value; this.form.submit()">
+                        <option value="">Tất cả phường/xã</option>
+                    </select>
+                    <input type="hidden" asp-for="SelectedWard" id="wardHidden" />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-secondary small fw-bold text-uppercase">Loại công việc</label>
+                    <select asp-for="SelectedWorkType" class="form-select form-select-custom" onchange="this.form.submit()">
+                        <option value="">Tất cả loại</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Freelance">Freelance</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-secondary small fw-bold uppercase">Mức Lương</label>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" asp-for="SelectedSalaryRange" value="All" id="salAll" onchange="this.form.submit()">
+                        <label class="form-check-label text-secondary" for="salAll">Tất cả mức lương</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" asp-for="SelectedSalaryRange" value="Under3M" id="salUnder" onchange="this.form.submit()">
+                        <label class="form-check-label text-secondary" for="salUnder">Dưới 3 Triệu VNĐ</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" asp-for="SelectedSalaryRange" value="3Mto7M" id="salBetween" onchange="this.form.submit()">
+                        <label class="form-check-label text-secondary" for="salBetween">Từ 3 - 7 Triệu VNĐ</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" asp-for="SelectedSalaryRange" value="Over7M" id="salOver" onchange="this.form.submit()">
+                        <label class="form-check-label text-secondary" for="salOver">Trên 7 Triệu VNĐ</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-secondary small fw-bold uppercase">Sắp Xếp</label>
+                    <select asp-for="SortOrder" class="form-select form-select-custom" onchange="this.form.submit()">
+                        <option value="newest">Mới nhất</option>
+                        <option value="salary_desc">Lương cao nhất</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Jobs List Area -->
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold">Danh Sách Việc Làm <span class="text-secondary font-weight-normal fs-6">(@Model.JobList.Count việc làm hoạt động)</span></h4>
+        </div>
+
+        @if (Model.JobList.Count == 0)
+        {
+            <div class="card-custom py-5 text-center">
+                <i class="bi bi-clipboard2-minus fs-1 text-secondary"></i>
+                <h5 class="mt-3 text-secondary">Không tìm thấy việc làm phù hợp</h5>
+                <p class="text-muted small">Hãy thử thay đổi từ khóa hoặc bộ lọc của bạn.</p>
+                <a asp-page="/Index" class="btn btn-outline-custom mt-2">Đặt lại bộ lọc</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var job in Model.JobList)
+                {
+                    <div class="col-md-6">
+                        <div class="card-custom d-flex flex-column h-100">
+                            <!-- Job Header -->
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <span class="badge badge-custom badge-category mb-2">@job.Category?.CategoryName</span>
+                                    <h5 class="card-title fw-bold mb-1">
+                                        <a asp-page="/Jobs/Details" asp-route-id="@job.JobId" class="text-decoration-none hover-cyan" style="color: var(--text-primary); font-weight: 700;">@job.Title</a>
+                                    </h5>
+                                    <p class="text-secondary small mb-0"><i class="bi bi-building me-1"></i> @job.Recruiter?.CompanyName</p>
+                                </div>
+                                <span class="badge @(job.WorkType == "Part-time" ? "badge-pending" : "badge-accepted")">@job.WorkType</span>
+                            </div>
+
+                            <!-- Job Description snippet -->
+                            <p class="text-secondary small mb-4 flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                                @job.Description
+                            </p>
+
+                            <hr class="border-secondary mt-auto">
+
+                            <!-- Job Meta / Footer -->
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <p class="mb-0 text-success fw-bold small"><i class="bi bi-cash-stack me-1"></i> @(job.Salary.HasValue ? job.Salary.Value.ToString("N0") + " VNĐ" : "Thỏa thuận")</p>
+                                    <p class="mb-0 text-secondary small"><i class="bi bi-geo-alt me-1"></i> @job.Location?.City</p>
+                                </div>
+                                <a asp-page="/Jobs/Details" asp-route-id="@job.JobId" class="btn btn-outline-custom btn-sm">Chi Tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/location-api.js"></script>
+    <script>
+        // Chart.js Data and Logic
+        const chartData = {
+            day: {
+                jobsLabels: @Html.Raw(Model.ChartJobsByDayLabels),
+                jobsData: @Html.Raw(Model.ChartJobsByDayData),
+                appsLabels: @Html.Raw(Model.ChartAcceptedByDayLabels),
+                appsData: @Html.Raw(Model.ChartAcceptedByDayData)
+            },
+            week: {
+                jobsLabels: @Html.Raw(Model.ChartJobsByWeekLabels),
+                jobsData: @Html.Raw(Model.ChartJobsByWeekData),
+                appsLabels: @Html.Raw(Model.ChartAcceptedByWeekLabels),
+                appsData: @Html.Raw(Model.ChartAcceptedByWeekData)
+            },
+            month: {
+                jobsLabels: @Html.Raw(Model.ChartJobsByMonthLabels),
+                jobsData: @Html.Raw(Model.ChartJobsByMonthData),
+                appsLabels: @Html.Raw(Model.ChartAcceptedByMonthLabels),
+                appsData: @Html.Raw(Model.ChartAcceptedByMonthData)
+            }
+        };
+
+        let jobsChart, appsChart;
+
+        function initIndexCharts() {
+            const ctxJobs = document.getElementById('jobsChart').getContext('2d');
+            const ctxApps = document.getElementById('appsChart').getContext('2d');
+
+            // Gradient for bar chart
+            let gradientJobs = ctxJobs.createLinearGradient(0, 0, 0, 400);
+            gradientJobs.addColorStop(0, 'rgba(108, 99, 255, 0.8)');
+            gradientJobs.addColorStop(1, 'rgba(0, 212, 170, 0.8)');
+
+            // Gradient for line chart area
+            let gradientApps = ctxApps.createLinearGradient(0, 0, 0, 400);
+            gradientApps.addColorStop(0, 'rgba(255, 107, 107, 0.5)');
+            gradientApps.addColorStop(1, 'rgba(255, 107, 107, 0.0)');
+
+            Chart.defaults.color = '#8899a8';
+            Chart.defaults.font.family = "'Lexend', sans-serif";
+
+            jobsChart = new Chart(ctxJobs, {
+                type: 'bar',
+                data: {
+                    labels: chartData.day.jobsLabels,
+                    datasets: [{
+                        label: 'Số việc làm mới',
+                        data: chartData.day.jobsData,
+                        backgroundColor: gradientJobs,
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { backgroundColor: 'rgba(26, 35, 50, 0.9)', padding: 10, cornerRadius: 8 }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { stepSize: 1 } },
+                        x: { grid: { display: false } }
+                    },
+                    animation: { duration: 1500, easing: 'easeOutQuart' }
+                }
+            });
+
+            appsChart = new Chart(ctxApps, {
+                type: 'line',
+                data: {
+                    labels: chartData.day.appsLabels,
+                    datasets: [{
+                        label: 'Lượt ứng tuyển thành công',
+                        data: chartData.day.appsData,
+                        borderColor: '#ff6b6b',
+                        backgroundColor: gradientApps,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#ff6b6b',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { backgroundColor: 'rgba(26, 35, 50, 0.9)', padding: 10, cornerRadius: 8 }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { stepSize: 1 } },
+                        x: { grid: { display: false } }
+                    },
+                    animation: { duration: 1500, easing: 'easeOutQuart' }
+                }
+            });
+        }
+
+        function updateIndexCharts(period, btn) {
+            // Update buttons
+            document.querySelectorAll('.btn-group-neon .btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Update Jobs Chart
+            jobsChart.data.labels = chartData[period].jobsLabels;
+            jobsChart.data.datasets[0].data = chartData[period].jobsData;
+            jobsChart.update();
+
+            // Update Apps Chart
+            appsChart.data.labels = chartData[period].appsLabels;
+            appsChart.data.datasets[0].data = chartData[period].appsData;
+            appsChart.update();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initLocationDropdowns('provinceSelect', 'wardSelect', 'provinceHidden', 'wardHidden', '@Html.Raw(Model.SelectedProvince)', '@Html.Raw(Model.SelectedWard)');
+            initIndexCharts();
+        });
+    </script>
+}
