@@ -270,10 +270,10 @@ H:\JobGenZZ\obj\Debug\net8.0\refint\JobGenZZ.dll
 H:\JobGenZZ\obj\Debug\net8.0\JobGenZZ.pdb
 H:\JobGenZZ\obj\Debug\net8.0\JobGenZZ.genruntimeconfig.cache
 H:\JobGenZZ\obj\Debug\net8.0\ref\JobGenZZ.dll
-H:\JobGenZZ\obj\Debug\net8.0\staticwebassets\msbuild.JobGenZZ.Microsoft.AspNetCore.StaticWebAssets.props
-H:\JobGenZZ\obj\Debug\net8.0\staticwebassets\msbuild.JobGenZZ.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
-H:\JobGenZZ\obj\Debug\net8.0\staticwebassets\msbuild.build.JobGenZZ.props
-H:\JobGenZZ\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.JobGenZZ.props
-H:\JobGenZZ\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.JobGenZZ.props
-H:\JobGenZZ\obj\Debug\net8.0\staticwebassets.pack.json
-H:\JobGenZZ\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+H:\JobGenZZ\obj\Debug\net8.0\rpswa.dswa.cache.json
+H:\JobGenZZ\obj\Debug\net8.0\JobGenZZ.sourcelink.json
+H:\JobGenZZ\obj\Debug\net8.0\rjimswa.dswa.cache.json
+H:\JobGenZZ\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+H:\JobGenZZ\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+H:\JobGenZZ\obj\Debug\net8.0\staticwebassets.build.json.cache
+H:\JobGenZZ\obj\Debug\net8.0\swae.build.ex.cache
