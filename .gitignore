@@ -1,0 +1,16 @@
+# BUILD FOLDERS
+[Bb]in/
+[Oo]bj/
+
+# VISUAL STUDIO
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OTHERS
+*.log
+appsettings.json
+appsettings.Development.json
+update_db.sql
