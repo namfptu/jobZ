@@ -20,8 +20,13 @@
                     </div>
                     
                     <div class="mb-4 bg-light p-3 rounded d-inline-block border">
-                        <!-- Use the real QR Code Image uploaded by user -->
-                        <img src="~/images/qr.png" alt="QR Code" class="img-fluid" style="max-width: 250px; border-radius: 8px;" />
+                        <!-- Dynamic VietQR Image -->
+                        @{
+                            // Tách lấy đúng con số từ chuỗi "199.000 VNĐ"
+                            var rawAmount = Model.Price.Replace(".", "").Replace(",", "").Replace(" VNĐ", "").Replace(" đ", "").Trim();
+                            var qrUrl = $"https://img.vietqr.io/image/tpbank-00000762311-compact2.png?amount={rawAmount}&addInfo={Model.OrderId}&accountName=NGUYEN%20NHU%20QUYNH";
+                        }
+                        <img src="@qrUrl" alt="Mã QR Thanh Toán" class="img-fluid shadow-sm" style="max-width: 250px; border-radius: 12px;" />
                     </div>
 
                     <div class="text-start bg-light p-3 rounded mb-4 border">
