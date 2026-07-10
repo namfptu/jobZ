@@ -75,7 +75,6 @@ namespace JobGenZZ.Pages
             StatTotalJobs = await _context.JobPosts.CountAsync(j => j.Status == "Active");
             StatTotalStudents = await _context.Users.CountAsync(u => u.Role == "Student" && u.Status == "Active");
             StatTotalRecruiters = await _context.Users.CountAsync(u => u.Role == "Recruiter" && u.Status == "Active");
-            StatTotalApplications = await _context.Applications.CountAsync(a => a.Status == "Accepted" || a.Status == "Completed");
             //////////
             StatCompletedJobs = await _context.Applications
             .CountAsync(a => a.Status == "Completed");
