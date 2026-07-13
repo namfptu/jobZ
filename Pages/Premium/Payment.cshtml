@@ -22,8 +22,7 @@
                     <div class="mb-4 bg-light p-3 rounded d-inline-block border">
                         <!-- Dynamic VietQR Image -->
                         @{
-                            // Tách lấy đúng con số từ chuỗi "199.000 VNĐ"
-                            var rawAmount = Model.Price.Replace(".", "").Replace(",", "").Replace(" VNĐ", "").Replace(" đ", "").Trim();
+                            var rawAmount = Model.Package.SalePrice.ToString("0");
                             var qrUrl = $"https://img.vietqr.io/image/tpbank-00000762311-compact2.png?amount={rawAmount}&addInfo={Model.OrderId}&accountName=NGUYEN%20NHU%20QUYNH";
                         }
                         <img src="@qrUrl" alt="Mã QR Thanh Toán" class="img-fluid shadow-sm" style="max-width: 250px; border-radius: 12px;" />
@@ -43,19 +42,33 @@
                             <div class="col-7 fw-bold">0000 0762 311</div>
                         </div>
                         <div class="row mb-2">
+                            <div class="col-5 text-muted">Gói đăng ký:</div>
+                            <div class="col-7 fw-bold text-primary">@Model.Package.Name</div>
+                        </div>
+                        <div class="row mb-2">
                             <div class="col-5 text-muted">Số tiền:</div>
-                            <div class="col-7 fw-bold text-danger">@Model.Price</div>
+                            <div class="col-7 fw-bold text-danger">@Model.Package.SalePrice.ToString("N0") VNĐ</div>
                         </div>
                         <div class="row">
                             <div class="col-5 text-muted">Nội dung CK:</div>
                             <div class="col-7 fw-bold text-primary">@Model.OrderId</div>
                         </div>
                     </div>
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="order" value="@Model.OrderId" />
+                        <input type="hidden" name="packageId" value="@Model.Package.Id" />
+                        
+                        <div class="mb-4 text-start">
+                            <label class="form-label fw-bold">Gửi ảnh hóa đơn chuyển khoản <span class="text-danger">*</span></label>
+                            <input class="form-control form-control-lg" type="file" name="billImage" accept="image/png, image/jpeg, image/jpg" required>
+                            <div class="form-text">Vui lòng tải lên ảnh chụp màn hình chuyển khoản thành công để Admin duyệt nhanh nhất.</div>
+                        </div>
 
-                    <div class="d-grid gap-2">
-                        <button type="button" class="btn btn-outline-secondary fw-bold py-2"><i class="bi bi-download me-2"></i>Tải mã QR</button>
-                        <a asp-page="/Premium/Success" asp-route-package="@Model.PackageName" asp-route-order="@Model.OrderId" class="btn btn-gradient fw-bold py-3 fs-5 mt-2">Tôi đã thanh toán</a>
-                    </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-gradient fw-bold py-3 fs-5 mt-2">Tôi đã thanh toán & Gửi ảnh</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

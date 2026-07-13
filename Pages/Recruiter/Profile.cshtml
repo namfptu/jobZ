@@ -30,7 +30,28 @@
             <div class="text-center text-md-start">
                 <h2 class="fw-bold mb-1">@(string.IsNullOrEmpty(Model.CompanyName) ? "Tên công ty chưa cập nhật" : Model.CompanyName)</h2>
                 <p class="text-secondary mb-2"><i class="bi bi-geo-alt me-1"></i>@(string.IsNullOrEmpty(Model.AddressDetail) ? "Chưa cập nhật địa chỉ" : $"{Model.AddressDetail} - {Model.SelectedWard} - {Model.SelectedProvince}")</p>
-                <span class="badge bg-secondary bg-opacity-20 text-info border border-info border-opacity-20">Nhà Tuyển Dụng</span>
+                
+                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+                    <span class="badge bg-secondary bg-opacity-20 text-info border border-info border-opacity-20">
+                        <i class="bi bi-building me-1"></i> Nhà Tuyển Dụng
+                    </span>
+                    
+                    @if (!string.IsNullOrEmpty(Model.PremiumPackageName) && Model.PremiumExpiryDate.HasValue)
+                    {
+                        <span class="badge" style="background-color: rgba(255, 193, 7, 0.15) !important; color: #b8860b !important; border: 1px solid rgba(255, 193, 7, 0.4) !important; font-weight: 600;">
+                            <i class="bi bi-star-fill me-1"></i> Đang dùng: @Model.PremiumPackageName
+                        </span>
+                        <span class="badge" style="background-color: rgba(220, 53, 69, 0.1) !important; color: #dc3545 !important; border: 1px solid rgba(220, 53, 69, 0.2) !important; font-weight: 600;">
+                            <i class="bi bi-clock-history me-1"></i> Hết hạn: @Model.PremiumExpiryDate.Value.ToString("dd/MM/yyyy")
+                        </span>
+                    }
+                    else
+                    {
+                        <a asp-page="/Premium/Index" class="badge bg-primary text-white border-0 text-decoration-none shadow-sm py-2 px-3">
+                            <i class="bi bi-rocket-takeoff me-1"></i> Nâng cấp Premium ngay
+                        </a>
+                    }
+                </div>
             </div>
         </div>
     </div>

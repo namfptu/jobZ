@@ -257,6 +257,9 @@ namespace JobGenZZ.Migrations
                     b.Property<DateTime?>("ApprovedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("BillImagePath")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -279,6 +282,65 @@ namespace JobGenZZ.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("PremiumOrders");
+                });
+
+            modelBuilder.Entity("JobGenZZ.Models.PremiumPackage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DurationMonths")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("OriginalPrice")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<decimal>("SalePrice")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PremiumPackages");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DurationMonths = 1,
+                            IsActive = true,
+                            Name = "Premium 1 tháng",
+                            OriginalPrice = 98000m,
+                            SalePrice = 68600m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DurationMonths = 3,
+                            IsActive = true,
+                            Name = "Premium 3 tháng",
+                            OriginalPrice = 199000m,
+                            SalePrice = 139300m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DurationMonths = 6,
+                            IsActive = true,
+                            Name = "Premium 6 tháng",
+                            OriginalPrice = 599000m,
+                            SalePrice = 419300m
+                        });
                 });
 
             modelBuilder.Entity("JobGenZZ.Models.RecruiterProfile", b =>

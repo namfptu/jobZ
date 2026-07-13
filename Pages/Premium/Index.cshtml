@@ -11,66 +11,106 @@
     </div>
 
     <div class="row justify-content-center">
-        <!-- Gói 1 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card h-100 shadow-sm border-0">
-                <div class="card-body p-4 d-flex flex-column">
-                    <h5 class="card-title text-muted text-uppercase text-center mb-3">Premium 1 tháng</h5>
-                    <h3 class="card-price text-center fw-bold mb-4">98.000 VNĐ</h3>
-                    <ul class="list-unstyled flex-grow-1">
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Được ưu tiên hiển thị hồ sơ trước nhà tuyển dụng.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ứng tuyển không giới hạn.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Mở khóa tất cả tin tuyển dụng Premium.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Nhận thông báo việc làm sớm nhất.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Hỗ trợ khách hàng 24/7.</li>
-                    </ul>
-                    <a asp-page="/Premium/Confirm" asp-route-package="1" class="btn btn-gradient text-white w-100 fw-bold py-2 mt-3">Chọn gói</a>
+        @foreach (var pkg in Model.Packages)
+        {
+            var isPopular = pkg.DurationMonths == 3;
+            var isBestValue = pkg.DurationMonths == 6;
+            var borderClass = isPopular ? "border-primary" : (isBestValue ? "border-info" : "border-0");
+            var titleColor = isPopular ? "text-primary" : (isBestValue ? "text-info" : "text-muted");
+            var priceColor = isPopular ? "text-primary" : (isBestValue ? "text-info" : "text-dark");
+            
+            <div class="col-lg-4 col-md-6 mb-4 mt-4 mt-md-0">
+                <div class="card h-100 shadow border @borderClass position-relative" style="border-width: @(isPopular || isBestValue ? "2px" : "1px") !important;">
+                    @if (isPopular)
+                    {
+                        <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-warning text-dark px-3 py-2 fw-bold shadow-sm" style="font-size: 0.9rem; white-space: nowrap;">
+                            <i class="bi bi-star-fill me-1"></i>Được lựa chọn nhiều nhất
+                        </div>
+                    }
+                    @if (isBestValue)
+                    {
+                        <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-info text-white px-3 py-2 fw-bold shadow-sm" style="font-size: 0.9rem; white-space: nowrap;">
+                            💎 Tiết kiệm nhất
+                        </div>
+                    }
+                    
+                    <div class="card-body p-4 d-flex flex-column mt-2">
+                        <h5 class="card-title @titleColor text-uppercase text-center mb-3">@pkg.Name</h5>
+                        
+                        @if (pkg.OriginalPrice > pkg.SalePrice)
+                        {
+                            <h5 class="text-center text-muted mb-1" style="text-decoration: line-through;">@pkg.OriginalPrice.ToString("N0") VNĐ</h5>
+                            <h3 class="card-price text-center fw-bold text-danger mb-1">@pkg.SalePrice.ToString("N0") VNĐ</h3>
+                            <p class="text-center text-danger small mb-4 fw-bold">Giảm giá @Math.Round((1 - pkg.SalePrice / pkg.OriginalPrice) * 100)%</p>
+                        }
+                        else
+                        {
+                            <h3 class="card-price text-center fw-bold @priceColor mb-4">@pkg.OriginalPrice.ToString("N0") VNĐ</h3>
+                        }
+                        
+                        <ul class="list-unstyled flex-grow-1">
+                            @if (User.IsInRole("Recruiter"))
+                            {
+                                // Quyền lợi cho Nhà Tuyển Dụng
+                                @if (pkg.DurationMonths >= 1)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Đăng tin tuyển dụng không giới hạn.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Xem thông tin liên hệ của ứng viên.</li>
+                                }
+                                @if (pkg.DurationMonths >= 3)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Gắn huy hiệu Công Ty Nổi Bật.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Nhận báo cáo thống kê lượt tương tác.</li>
+                                }
+                                @if (pkg.DurationMonths >= 6)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Tin tuyển dụng luôn ghim trên top.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Đội ngũ hỗ trợ doanh nghiệp riêng.</li>
+                                }
+                            }
+                            else if (User.IsInRole("Student"))
+                            {
+                                // Quyền lợi cho Sinh Viên
+                                @if (pkg.DurationMonths >= 1)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ứng tuyển không giới hạn.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Mở khóa tất cả tin tuyển dụng Premium.</li>
+                                }
+                                @if (pkg.DurationMonths >= 3)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Huy hiệu Premium trên hồ sơ.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Xem danh sách Nhà tuyển dụng xem hồ sơ.</li>
+                                }
+                                @if (pkg.DurationMonths >= 6)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Hồ sơ luôn được ưu tiên hiển thị.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Hỗ trợ tư vấn nghề nghiệp 1:1.</li>
+                                }
+                            }
+                            else
+                            {
+                                // Quyền lợi chung khi chưa đăng nhập
+                                @if (pkg.DurationMonths >= 1)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Trải nghiệm hệ thống không giới hạn.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Mở khóa các tính năng nâng cao.</li>
+                                }
+                                @if (pkg.DurationMonths >= 3)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Huy hiệu thành viên Premium.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Báo cáo thống kê hiệu quả chi tiết.</li>
+                                }
+                                @if (pkg.DurationMonths >= 6)
+                                {
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Ưu tiên hiển thị tối đa trên hệ thống.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Dịch vụ hỗ trợ chăm sóc đặc biệt.</li>
+                                }
+                            }
+                        </ul>
+                        <a asp-page="/Premium/Confirm" asp-route-package="@pkg.Id" class="btn btn-gradient text-white w-100 fw-bold py-2 mt-3">Chọn gói</a>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <!-- Gói 2 -->
-        <div class="col-lg-4 col-md-6 mb-4 mt-4 mt-md-0">
-            <div class="card h-100 shadow border-primary position-relative" style="border-width: 2px !important;">
-                <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-warning text-dark px-3 py-2 fw-bold shadow-sm" style="font-size: 0.9rem; white-space: nowrap;">
-                    <i class="bi bi-star-fill me-1"></i>Được lựa chọn nhiều nhất
-                </div>
-                <div class="card-body p-4 d-flex flex-column mt-2">
-                    <h5 class="card-title text-primary text-uppercase text-center mb-3">Premium 3 tháng</h5>
-                    <h3 class="card-price text-center fw-bold text-primary mb-1">199.000 VNĐ</h3>
-                    <p class="text-center text-danger small mb-4 fw-bold">Tiết kiệm gần 33% so với mua từng tháng</p>
-                    <ul class="list-unstyled flex-grow-1">
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Toàn bộ quyền lợi của gói 1 tháng.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Hồ sơ được ưu tiên cao hơn trong kết quả tìm kiếm.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Huy hiệu Premium trên hồ sơ.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Nhận báo cáo thống kê lượt xem hồ sơ.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Được ưu tiên tham gia các sự kiện tuyển dụng.</li>
-                    </ul>
-                    <a asp-page="/Premium/Confirm" asp-route-package="3" class="btn btn-gradient text-white w-100 fw-bold py-2 mt-3">Chọn gói</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Gói 3 -->
-        <div class="col-lg-4 col-md-6 mb-4 mt-4 mt-lg-0">
-            <div class="card h-100 shadow border-info position-relative" style="border-width: 2px !important;">
-                <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-info text-white px-3 py-2 fw-bold shadow-sm" style="font-size: 0.9rem; white-space: nowrap;">
-                    💎 Tiết kiệm nhất
-                </div>
-                <div class="card-body p-4 d-flex flex-column mt-2">
-                    <h5 class="card-title text-info text-uppercase text-center mb-3">Premium 6 tháng</h5>
-                    <h3 class="card-price text-center fw-bold text-info mb-4">599.000 VNĐ</h3>
-                    <ul class="list-unstyled flex-grow-1">
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Bao gồm toàn bộ quyền lợi của hai gói trước.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Hồ sơ luôn được ưu tiên hiển thị.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Hỗ trợ tư vấn nghề nghiệp.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Ưu tiên xét duyệt hồ sơ.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Truy cập các khóa học kỹ năng miễn phí.</li>
-                        <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Ưu đãi dành riêng cho thành viên lâu dài.</li>
-                    </ul>
-                    <a asp-page="/Premium/Confirm" asp-route-package="6" class="btn btn-gradient text-white w-100 fw-bold py-2 mt-3">Chọn gói</a>
-                </div>
-            </div>
-        </div>
+        }
     </div>
 </div>

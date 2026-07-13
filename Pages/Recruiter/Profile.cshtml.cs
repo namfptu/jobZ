@@ -58,6 +58,9 @@ namespace JobGenZZ.Pages.Recruiter
         public string? SuccessMessage { get; set; }
         public string? ErrorMessage { get; set; }
 
+        public string? PremiumPackageName { get; set; }
+        public DateTime? PremiumExpiryDate { get; set; }
+
         public async Task<IActionResult> OnGetAsync()
         {
             var userIdStr = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -72,6 +75,13 @@ namespace JobGenZZ.Pages.Recruiter
             FullName = user.FullName;
             Phone = user.Phone;
             AvatarPath = user.Avatar;
+
+            if (user.PremiumPackageId > 0 && user.PremiumExpiryDate.HasValue && user.PremiumExpiryDate.Value > DateTime.Now)
+            {
+                var package = await _context.PremiumPackages.FindAsync(user.PremiumPackageId);
+                PremiumPackageName = package?.Name;
+                PremiumExpiryDate = user.PremiumExpiryDate;
+            }
 
             if (user.RecruiterProfile != null)
             {

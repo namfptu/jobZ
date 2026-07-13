@@ -12,6 +12,7 @@ namespace JobGenZZ.Models
         public string Status { get; set; } = "Pending"; // Pending, Approved, Rejected
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime? ApprovedAt { get; set; }
+        public string? BillImagePath { get; set; }
 
         public virtual User? User { get; set; }
     }

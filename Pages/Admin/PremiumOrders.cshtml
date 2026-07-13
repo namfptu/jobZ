@@ -34,6 +34,7 @@
                             <th>Người dùng</th>
                             <th>Gói đăng ký</th>
                             <th>Số tiền</th>
+                            <th>Ảnh Hóa Đơn</th>
                             <th>Ngày tạo</th>
                             <th>Trạng thái</th>
                             <th class="text-end pe-4">Hành động</th>
@@ -56,6 +57,33 @@
                                     @(order.PackageId == 1 ? "Gói 1 Tháng" : order.PackageId == 3 ? "Gói 6 Tháng" : "Gói 3 Tháng")
                                 </td>
                                 <td class="fw-bold">@order.Amount.ToString("N0") đ</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(order.BillImagePath))
+                                    {
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#billModal-@order.Id">
+                                            <img src="@order.BillImagePath" alt="Bill" class="img-thumbnail" style="max-height: 50px; cursor: zoom-in;" />
+                                        </a>
+
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="billModal-@order.Id" tabindex="-1" aria-hidden="true">
+                                          <div class="modal-dialog modal-dialog-centered modal-lg">
+                                            <div class="modal-content">
+                                              <div class="modal-header">
+                                                <h5 class="modal-title">Hóa Đơn - @order.OrderCode</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                              </div>
+                                              <div class="modal-body text-center">
+                                                <img src="@order.BillImagePath" class="img-fluid" alt="Bill Image" />
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Không có ảnh</span>
+                                    }
+                                </td>
                                 <td>@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
                                 <td>
                                     @if(order.Status == "Pending") {

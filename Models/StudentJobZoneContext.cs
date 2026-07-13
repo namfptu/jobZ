@@ -19,6 +19,8 @@ public partial class StudentJobZoneContext : DbContext
 
     public virtual DbSet<PremiumOrder> PremiumOrders { get; set; }
 
+    public virtual DbSet<PremiumPackage> PremiumPackages { get; set; }
+
     public virtual DbSet<JobCategory> JobCategories { get; set; }
 
     public virtual DbSet<JobPost> JobPosts { get; set; }
@@ -195,6 +197,21 @@ public partial class StudentJobZoneContext : DbContext
             entity.HasOne(d => d.Reporter).WithMany(p => p.ReportReporters)
                 .HasForeignKey(d => d.ReporterId)
                 .HasConstraintName("FK__Reports__Reporte__5070F446");
+        });
+
+        modelBuilder.Entity<PremiumPackage>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.Property(e => e.OriginalPrice).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.SalePrice).HasColumnType("decimal(18, 2)");
+
+            // Seed default data
+            entity.HasData(
+                new PremiumPackage { Id = 1, Name = "Premium 1 tháng", OriginalPrice = 98000, SalePrice = 68600, DurationMonths = 1, IsActive = true },
+                new PremiumPackage { Id = 2, Name = "Premium 3 tháng", OriginalPrice = 199000, SalePrice = 139300, DurationMonths = 3, IsActive = true },
+                new PremiumPackage { Id = 3, Name = "Premium 6 tháng", OriginalPrice = 599000, SalePrice = 419300, DurationMonths = 6, IsActive = true }
+            );
         });
 
         modelBuilder.Entity<Review>(entity =>
