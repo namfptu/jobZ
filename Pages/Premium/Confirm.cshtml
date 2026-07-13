@@ -13,22 +13,22 @@
                     
                     <div class="d-flex justify-content-between mb-3 border-bottom pb-3">
                         <span class="text-muted">Gói đã chọn:</span>
-                        <span class="fw-bold fs-5 text-primary">@Model.PackageName</span>
+                        <span class="fw-bold fs-5 text-primary">@Model.Package.Name</span>
                     </div>
                     
                     <div class="d-flex justify-content-between mb-3">
-                        <span class="text-muted">Giá:</span>
-                        <span class="fw-bold">@Model.Price</span>
+                        <span class="text-muted">Giá gốc:</span>
+                        <span class="fw-bold text-decoration-line-through">@Model.Package.OriginalPrice.ToString("N0") VNĐ</span>
                     </div>
 
                     <div class="d-flex justify-content-between mb-3">
-                        <span class="text-muted">Khuyến mãi:</span>
-                        <span class="fw-bold text-success">0 VNĐ</span>
+                        <span class="text-muted">Giảm giá:</span>
+                        <span class="fw-bold text-success">- @((Model.Package.OriginalPrice - Model.Package.SalePrice).ToString("N0")) VNĐ</span>
                     </div>
 
                     <div class="d-flex justify-content-between mb-4 border-top pt-3">
                         <span class="fw-bold fs-5">Tổng thanh toán:</span>
-                        <span class="fw-bold fs-4 text-danger">@Model.Price</span>
+                        <span class="fw-bold fs-4 text-danger">@Model.Package.SalePrice.ToString("N0") VNĐ</span>
                     </div>
 
                     <div class="mb-4">
@@ -40,7 +40,7 @@
                     </div>
 
                     <div class="d-grid gap-2">
-                        <a asp-page="/Premium/Payment" asp-route-package="@Model.PackageName" asp-route-price="@Model.Price" class="btn btn-gradient text-white fw-bold py-2">Tiến hành Thanh toán</a>
+                        <a asp-page="/Premium/Payment" asp-route-package="@Model.Package.Id" class="btn btn-gradient text-white fw-bold py-2">Tiến hành Thanh toán</a>
                         <a asp-page="/Premium/Index" class="btn btn-light">Quay lại</a>
                     </div>
                 </div>

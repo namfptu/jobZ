@@ -5,10 +5,16 @@ namespace JobGenZZ.Pages.Premium
 {
     public class ConfirmModel : PageModel
     {
-        public string PackageName { get; set; } = "";
-        public string Price { get; set; } = "";
+        private readonly Models.StudentJobZoneContext _context;
 
-        public IActionResult OnGet(int package = 3)
+        public ConfirmModel(Models.StudentJobZoneContext context)
+        {
+            _context = context;
+        }
+
+        public Models.PremiumPackage Package { get; set; } = default!;
+
+        public IActionResult OnGet(int package = 2)
         {
             if (User.IsInRole("Admin"))
             {
@@ -16,20 +22,11 @@ namespace JobGenZZ.Pages.Premium
                 return RedirectToPage("/Index");
             }
             
-            if (package == 1)
+            Package = _context.PremiumPackages.Find(package) ?? _context.PremiumPackages.Find(2);
+            
+            if (Package == null)
             {
-                PackageName = "Premium 1 tháng";
-                Price = "98.000 VNĐ";
-            }
-            else if (package == 6)
-            {
-                PackageName = "Premium 6 tháng";
-                Price = "599.000 VNĐ";
-            }
-            else
-            {
-                PackageName = "Premium 3 tháng";
-                Price = "199.000 VNĐ";
+                return RedirectToPage("/Premium/Index");
             }
             
             return Page();
