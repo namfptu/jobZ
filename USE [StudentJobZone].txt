@@ -1,0 +1,369 @@
+USE [StudentJobZone]
+GO
+/****** Object:  Table [dbo].[__EFMigrationsHistory]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[__EFMigrationsHistory](
+	[MigrationId] [nvarchar](150) NOT NULL,
+	[ProductVersion] [nvarchar](32) NOT NULL,
+ CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY CLUSTERED 
+(
+	[MigrationId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Applications]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Applications](
+	[ApplicationID] [int] IDENTITY(1,1) NOT NULL,
+	[JobID] [int] NULL,
+	[StudentID] [int] NULL,
+	[CVFile] [varchar](255) NULL,
+	[PortfolioFile] [nvarchar](max) NULL,
+	[Message] [nvarchar](500) NULL,
+	[ApplyDate] [datetime] NULL,
+	[Status] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ApplicationID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[JobCategories]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[JobCategories](
+	[CategoryID] [int] IDENTITY(1,1) NOT NULL,
+	[CategoryName] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CategoryID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[JobPosts]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[JobPosts](
+	[JobID] [int] IDENTITY(1,1) NOT NULL,
+	[RecruiterID] [int] NULL,
+	[CategoryID] [int] NULL,
+	[LocationID] [int] NULL,
+	[Title] [nvarchar](200) NOT NULL,
+	[Description] [nvarchar](max) NULL,
+	[Requirement] [nvarchar](max) NULL,
+	[Salary] [decimal](18, 2) NULL,
+	[WorkType] [varchar](30) NULL,
+	[WorkStartTime] [datetime] NULL,
+	[WorkEndTime] [datetime] NULL,
+	[AddressDetail] [nvarchar](255) NULL,
+	[Quantity] [int] NULL,
+	[PostDate] [datetime] NULL,
+	[Deadline] [datetime] NULL,
+	[Status] [varchar](20) NULL,
+	[IsPremiumJob] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[JobID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Locations]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Locations](
+	[LocationID] [int] IDENTITY(1,1) NOT NULL,
+	[City] [nvarchar](100) NULL,
+	[District] [nvarchar](100) NULL,
+	[Ward] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[LocationID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Notifications]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Notifications](
+	[NotificationID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NULL,
+	[Title] [nvarchar](200) NULL,
+	[Content] [nvarchar](max) NULL,
+	[IsRead] [bit] NULL,
+	[CreatedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[NotificationID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PremiumOrders]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PremiumOrders](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[OrderCode] [nvarchar](max) NOT NULL,
+	[UserId] [int] NOT NULL,
+	[PackageId] [int] NOT NULL,
+	[Amount] [decimal](18, 2) NOT NULL,
+	[Status] [nvarchar](max) NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[ApprovedAt] [datetime2](7) NULL,
+	[BillImagePath] [nvarchar](max) NULL,
+ CONSTRAINT [PK_PremiumOrders] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PremiumPackages]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PremiumPackages](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](100) NOT NULL,
+	[OriginalPrice] [decimal](18, 2) NOT NULL,
+	[SalePrice] [decimal](18, 2) NOT NULL,
+	[DurationMonths] [int] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_PremiumPackages] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RecruiterProfiles]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RecruiterProfiles](
+	[RecruiterID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NULL,
+	[CompanyName] [nvarchar](150) NULL,
+	[CompanyDescription] [nvarchar](max) NULL,
+	[Address] [nvarchar](255) NULL,
+	[FacebookLink] [varchar](255) NULL,
+	[ZaloPhone] [varchar](20) NULL,
+	[Website] [varchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[RecruiterID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Reports]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Reports](
+	[ReportID] [int] IDENTITY(1,1) NOT NULL,
+	[ReporterID] [int] NULL,
+	[ReportedUserID] [int] NULL,
+	[Reason] [nvarchar](1000) NULL,
+	[Status] [varchar](20) NULL,
+	[CreatedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ReportID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Reviews]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Reviews](
+	[ReviewID] [int] IDENTITY(1,1) NOT NULL,
+	[JobID] [int] NULL,
+	[ReviewerID] [int] NULL,
+	[TargetUserID] [int] NULL,
+	[Rating] [int] NULL,
+	[Comment] [nvarchar](1000) NULL,
+	[ReviewType] [varchar](30) NULL,
+	[ReviewDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ReviewID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SavedJobs]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SavedJobs](
+	[SavedID] [int] IDENTITY(1,1) NOT NULL,
+	[StudentID] [int] NULL,
+	[JobID] [int] NULL,
+	[SavedDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[SavedID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[StudentProfiles]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[StudentProfiles](
+	[StudentID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NULL,
+	[University] [nvarchar](150) NULL,
+	[Major] [nvarchar](100) NULL,
+	[Skills] [nvarchar](500) NULL,
+	[Experience] [nvarchar](max) NULL,
+	[CVFile] [varchar](255) NULL,
+	[PortfolioFile] [nvarchar](max) NULL,
+	[ProfileViews] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[StudentID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 7/15/2026 5:57:42 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[UserID] [int] IDENTITY(1,1) NOT NULL,
+	[FullName] [nvarchar](100) NOT NULL,
+	[Email] [varchar](100) NOT NULL,
+	[PasswordHash] [varchar](255) NOT NULL,
+	[Phone] [varchar](20) NULL,
+	[Avatar] [varchar](255) NULL,
+	[Role] [varchar](20) NULL,
+	[Status] [varchar](20) NULL,
+	[CreatedAt] [datetime] NULL,
+	[PremiumExpiryDate] [datetime2](7) NULL,
+	[PremiumPackageId] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Email] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Applications] ADD  DEFAULT (getdate()) FOR [ApplyDate]
+GO
+ALTER TABLE [dbo].[Applications] ADD  DEFAULT ('Pending') FOR [Status]
+GO
+ALTER TABLE [dbo].[JobPosts] ADD  DEFAULT ((1)) FOR [Quantity]
+GO
+ALTER TABLE [dbo].[JobPosts] ADD  DEFAULT (getdate()) FOR [PostDate]
+GO
+ALTER TABLE [dbo].[JobPosts] ADD  DEFAULT ('Pending') FOR [Status]
+GO
+ALTER TABLE [dbo].[JobPosts] ADD  DEFAULT (CONVERT([bit],(0))) FOR [IsPremiumJob]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT ((0)) FOR [IsRead]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Reports] ADD  DEFAULT ('Pending') FOR [Status]
+GO
+ALTER TABLE [dbo].[Reports] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT (getdate()) FOR [ReviewDate]
+GO
+ALTER TABLE [dbo].[SavedJobs] ADD  DEFAULT (getdate()) FOR [SavedDate]
+GO
+ALTER TABLE [dbo].[StudentProfiles] ADD  DEFAULT ((0)) FOR [ProfileViews]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ('Active') FOR [Status]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((0)) FOR [PremiumPackageId]
+GO
+ALTER TABLE [dbo].[Applications]  WITH CHECK ADD FOREIGN KEY([JobID])
+REFERENCES [dbo].[JobPosts] ([JobID])
+GO
+ALTER TABLE [dbo].[Applications]  WITH CHECK ADD FOREIGN KEY([StudentID])
+REFERENCES [dbo].[StudentProfiles] ([StudentID])
+GO
+ALTER TABLE [dbo].[JobPosts]  WITH CHECK ADD FOREIGN KEY([CategoryID])
+REFERENCES [dbo].[JobCategories] ([CategoryID])
+GO
+ALTER TABLE [dbo].[JobPosts]  WITH CHECK ADD FOREIGN KEY([LocationID])
+REFERENCES [dbo].[Locations] ([LocationID])
+GO
+ALTER TABLE [dbo].[JobPosts]  WITH CHECK ADD FOREIGN KEY([RecruiterID])
+REFERENCES [dbo].[RecruiterProfiles] ([RecruiterID])
+GO
+ALTER TABLE [dbo].[Notifications]  WITH CHECK ADD FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[PremiumOrders]  WITH CHECK ADD  CONSTRAINT [FK_PremiumOrders_Users_UserId] FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([UserID])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[PremiumOrders] CHECK CONSTRAINT [FK_PremiumOrders_Users_UserId]
+GO
+ALTER TABLE [dbo].[RecruiterProfiles]  WITH CHECK ADD FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reports]  WITH CHECK ADD FOREIGN KEY([ReporterID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reports]  WITH CHECK ADD FOREIGN KEY([ReportedUserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD FOREIGN KEY([JobID])
+REFERENCES [dbo].[JobPosts] ([JobID])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD FOREIGN KEY([ReviewerID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD FOREIGN KEY([TargetUserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[SavedJobs]  WITH CHECK ADD FOREIGN KEY([JobID])
+REFERENCES [dbo].[JobPosts] ([JobID])
+GO
+ALTER TABLE [dbo].[SavedJobs]  WITH CHECK ADD FOREIGN KEY([StudentID])
+REFERENCES [dbo].[StudentProfiles] ([StudentID])
+GO
+ALTER TABLE [dbo].[StudentProfiles]  WITH CHECK ADD FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD CHECK  (([Rating]>=(1) AND [Rating]<=(5)))
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD CHECK  (([Role]='Admin' OR [Role]='Recruiter' OR [Role]='Student'))
+GO
